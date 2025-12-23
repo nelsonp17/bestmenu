@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Test</title>
+    <style>
+        body { font-family: sans-serif; }
+        #log {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: scroll;
+            box-sizing: border-box;
+        }
+        .input-group { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Test Client</h1>
+    <div class="input-group">
+        <label for="url">WebSocket URL:</label>
+        <input type="text" id="url" value="ws://localhost:8080/bestmenu/mobile" style="width: 300px;">
+        <button id="connect">Connect</button>
+        <button id="disconnect" disabled>Disconnect</button>
+    </div>
+    <div class="input-group">
+        <label for="message">Message:</label>
+        <textarea id="message" style="width: 300px;" disabled></textarea>
+        <button id="send" disabled>Send</button>
+    </div>
+    <h2>Log</h2>
+    <pre id="log"></pre>
+
+    <script>
+        const urlInput = document.getElementById('url');
+        const connectButton = document.getElementById('connect');
+        const disconnectButton = document.getElementById('disconnect');
+        const messageInput = document.getElementById('message');
+        const sendButton = document.getElementById('send');
+        const logOutput = document.getElementById('log');
+
+        let socket;
+
+        function log(message) {
+            logOutput.textContent += `[${new Date().toLocaleTimeString()}] ${message}\n`;
+        }
+
+        connectButton.addEventListener('click', () => {
+            const url = urlInput.value;
+            socket = new WebSocket(url);
+
+            socket.onopen = () => {
+                log('Connected to ' + url);
+                connectButton.disabled = true;
+                disconnectButton.disabled = false;
+                messageInput.disabled = false;
+                sendButton.disabled = false;
+            };
+
+            socket.onmessage = (event) => {
+                log('Received: ' + event.data);
+            };
+
+            socket.onclose = () => {
+                log('Disconnected');
+                connectButton.disabled = false;
+                disconnectButton.disabled = true;
+                messageInput.disabled = true;
+                sendButton.disabled = true;
+            };
+
+            socket.onerror = (error) => {
+                log('Error: ' + (error.message || 'A connection error occurred.'));
+            };
+        });
+
+        disconnectButton.addEventListener('click', () => {
+            if (socket) {
+                socket.close();
+            }
+        });
+
+        sendButton.addEventListener('click', () => {
+            const message = messageInput.value;
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                log('Sent: ' + message);
+                socket.send(message);
+            } else {
+                log('Not connected.');
+            }
+        });
+    </script>
+</body>
+</html>

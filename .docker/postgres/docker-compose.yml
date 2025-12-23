@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: always
+    ports:
+      - 5432:5432
+    container_name: postgres-server
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: test
+      TZ: CET
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # - ./docker-data/postgres:/var/lib/postgresql/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ./secrets/db_password.txt:/run/secrets/db_password:ro
+      - ./backups/postgres:/backup:rw
+    healthcheck:
+      test: [ "CMD", "pg_isready" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - postgres.network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin-server
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@superadmin.com
+      PGADMIN_DEFAULT_PASSWORD_FILE: /run/secrets/pgadmin_password
+    ports:
+      - "9908:80"
+    depends_on:
+      - postgres
+    networks:
+      - postgres.network
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./secrets/pgadmin_password.txt:/run/secrets/pgadmin_password:ro
+      - ./backups/pgadmin:/var/lib/pgadmin/storage
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  postgres.network:
+    driver: bridge

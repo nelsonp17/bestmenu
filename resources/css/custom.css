@@ -1,0 +1,81 @@
+input.db-field-disabled {
+  background-color: #C2C2C2 !important;
+}
+
+label.required::after {
+  margin-left: .25rem;
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
+  --tw-content: "*";
+  content: var(--tw-content);
+}
+
+.p-error {
+  color: #dc2626; /* Tailwind CSS red-600 */
+}
+.p-inputtext.p-invalid,.p-select.p-invalid{
+  border-color: #dc2626!important; /* Tailwind CSS red-600 */
+}
+
+
+
+.rendered-html{
+  font-family: Helvetica,Arial,sans-serif; /* Sets font family to Helvetica, Arial, sans-serif */
+}
+.ql-font-serif{
+  font-family: serif!important; 
+}
+.ql-font-monospace{
+  font-family: monospace!important; 
+}
+.ql-align-center{
+  text-align: center!important; 
+}
+.ql-align-right{
+  text-align: right!important; 
+}
+.ql-align-justify{
+  text-align: justify!important; 
+}
+.ql-italic{
+  font-style: italic!important; 
+}
+
+.rendered-html ol, .rendered-html ul {
+  list-style: initial!important; /* Restores list numbering */
+  color: auto; /* Sets text color to auto */
+  padding-left: 1.5rem; /* Adds padding for list indentation */
+  padding-bottom: 10px;
+  color: black; 
+}
+
+.rendered-html h1 {
+  font-size: 32px; /* Makes h1 larger */
+  line-height: 42px;
+  font-weight: 500;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: black; 
+}
+
+.rendered-html h2 {
+  font-size: 20px; /* Makes h2 larger */
+  line-height: 30px;
+  font-weight: 500;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: black; 
+}
+.rendered-html p{
+  color: black; 
+  font-size: 14px!important;
+  line-height: 28px!important;
+  padding-bottom: 8px;
+}
+
+.rendered-html a{
+  color: #007bff; /* Sets link color to blue */
+  text-decoration: underline; /* Underlines links */
+  font-weight: 500;
+  padding-bottom: 2rem;
+}

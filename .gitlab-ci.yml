@@ -1,0 +1,87 @@
+stages:
+  - build
+  - dev
+
+variables:
+  DOCKER_REGISTRY: $CI_REGISTRY
+  DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
+  DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
+
+  APP_IMAGE: $CI_REGISTRY_IMAGE/app:$CI_COMMIT_SHA
+  LATEST_APP_IMAGE: $CI_REGISTRY_IMAGE/app:latest
+
+  VPS_HOST: $VPS_HOST
+  VPS_USER: $VPS_USER
+  VPS_SSH_PRIVATE_KEY: $VPS_SSH_PRIVATE_KEY
+
+  DOCKER_PROJECT_NAME: bestmenu
+
+build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+
+  before_script:
+    - echo $DOCKER_REGISTRY_PASSWORD | docker login -u $DOCKER_REGISTRY_USER --password-stdin $DOCKER_REGISTRY
+
+  script:
+    # Construir la imagen principal de la aplicación
+    - echo "Building application image..."
+    - docker build -t $APP_IMAGE -f dev.Dockerfile .
+    - docker push $APP_IMAGE
+
+    # Etiquetar como 'latest' y subir
+    - docker tag $APP_IMAGE $LATEST_APP_IMAGE
+    - docker push $LATEST_APP_IMAGE
+
+  only:
+    - dev
+
+deploy:
+  stage: dev
+  image: alpine:latest
+
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$VPS_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $VPS_HOST >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+  script:
+    - |
+      set -e
+      echo "Deteniendo servicios antiguos..."
+      ssh $VPS_USER@$VPS_HOST "cd ~/foodscan && docker compose -p $DOCKER_PROJECT_NAME down --rmi all -v"
+
+      echo "Realizando git pull"
+      ssh $VPS_USER@$VPS_HOST "cd ~/foodscan && git fetch https://NelsonDevJ:$GIT_ACCESS_TOKEN@gitlab.com/laravel331904/foodscan.git dev && git reset --hard FETCH_HEAD && git clean -fd"
+      echo "Copiando archivo .env.prod a .env"
+      scp .env.prod $VPS_USER@$VPS_HOST:~/foodscan/.env
+
+      echo "Instalando dependencias y compilando assets en el servidor..."
+      ssh $VPS_USER@$VPS_HOST "cd ~/foodscan && docker compose run --rm app composer install --no-dev --optimize-autoloader"
+      ssh $VPS_USER@$VPS_HOST "docker run --rm -v ~/foodscan:/app -w /app node:20-alpine /bin/sh -c \"npm install --frozen-lockfile && npm run build\""
+
+      echo "Iniciando sesión en el registro de Docker en el servidor remoto..."
+      ssh $VPS_USER@$VPS_HOST "echo $DOCKER_REGISTRY_PASSWORD | docker login -u $DOCKER_REGISTRY_USER --password-stdin $DOCKER_REGISTRY"
+
+      echo "Levantando nuevos servicios..."
+      ssh $VPS_USER@$VPS_HOST "cd ~/foodscan && export DOCKER_IMAGE_NAME=$LATEST_APP_IMAGE && docker compose -p $DOCKER_PROJECT_NAME up -d --force-recreate"
+
+      echo "Esperando a que los servicios se inicien..."
+      ssh $VPS_USER@$VPS_HOST "sleep 20"
+
+      echo "Ejecutando migraciones y seeders..."
+      ssh $VPS_USER@$VPS_HOST "docker exec -i $DOCKER_PROJECT_NAME /bin/sh -c 'php artisan migrate --force'"
+      ssh $VPS_USER@$VPS_HOST "docker exec -i $DOCKER_PROJECT_NAME /bin/sh -c 'php artisan db:seed InstallCentralSeeder --force'"
+      ssh $VPS_USER@$VPS_HOST "docker exec -i $DOCKER_PROJECT_NAME /bin/sh -c 'php artisan config:clear'"
+      ssh $VPS_USER@$VPS_HOST "docker exec -i $DOCKER_PROJECT_NAME /bin/sh -c 'php artisan view:clear'"
+      ssh $VPS_USER@$VPS_HOST "docker exec -i $DOCKER_PROJECT_NAME /bin/sh -c 'php artisan lighthouse:clear-cache'"
+      echo "Despliegue completado."
+
+  only:
+    - dev

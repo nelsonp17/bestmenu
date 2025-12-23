@@ -1,0 +1,1601 @@
+#import mobile.graphql
+
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+"El tipo escalar `JSON` representa valores JSON como se especifica en ECMA-404. Requiere el paquete mll-lab/graphql-php-scalars."
+scalar JSON @scalar(class: "MLL\\GraphQLScalars\\JSON")
+
+"Represents a country."
+type Country {
+    "Unique primary key."
+    id: ID!
+
+    "Unique country code."
+    cod_country: Int!
+
+    "Name in English."
+    name_en: String!
+
+    "Name in Spanish."
+    name_es: String!
+
+    "ISO 3166-1 alpha-3 code."
+    iso3: String!
+
+    "ISO 3166-1 alpha-2 code."
+    iso2: String!
+
+    "Geographical latitude."
+    latitude: Float!
+
+    "Geographical longitude."
+    longitude: Float!
+
+    "Native name of the country."
+    name_native: String!
+
+    "Indicates if the country is enabled."
+    enable: Boolean!
+
+    "When the record was created."
+    created_at: DateTime!
+
+    "When the record was last updated."
+    updated_at: DateTime!
+}
+
+"Represents a company."
+type Company {
+    "Unique primary key."
+    id: ID!
+
+    "Name of the company."
+    name: String!
+
+    "Email of the company."
+    email: String
+
+    "Phone of the company."
+    phone: String
+
+    "NIF of the company."
+    nif: String
+
+    "Zip code of the company."
+    zip_code: String
+
+    "Address of the company."
+    address: String
+
+    "Website of the company."
+    website: String
+
+    "Country code of the company."
+    cod_country: Int
+
+    "State code of the company."
+    cod_state: Int
+
+    "City ID of the company."
+    city_id: Int
+
+    "When the record was created."
+    created_at: DateTime!
+
+    "When the record was last updated."
+    updated_at: DateTime!
+
+    "The branches that belong to the company."
+    branches: [Branch!]! @hasMany
+}
+
+
+
+"Represents a branch."
+type Branch {
+    "Unique primary key."
+    id: ID!
+
+    "Name of the branch."
+    name: String!
+
+    "Email of the branch."
+    email: String
+
+    "Phone of the branch."
+    phone: String
+
+    "Latitude of the branch."
+    latitude: String
+
+    "Longitude of the branch."
+    longitude: String
+
+    "Zip code of the branch."
+    zip_code: String
+
+    "Address of the branch."
+    address: String
+
+    "Status of the branch."
+    status: Int
+
+    "Company ID of the branch."
+    company_id: ID
+
+    "City ID of the branch."
+    city_id: Int
+
+    "Country code of the branch."
+    cod_country: Int
+
+    "State code of the branch."
+    cod_state: Int
+
+    "When the record was created."
+    created_at: DateTime!
+
+    "When the record was last updated."
+    updated_at: DateTime!
+
+    "The company that the branch belongs to."
+    company: Company! @belongsTo
+}
+
+type Address {
+    id: ID!
+    label: String
+    address: String
+    user_id: ID
+    apartment: String
+    latitude: String
+    longitude: String
+    population: String
+    postal_code: String
+    province: String
+    user: TenantUser @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type BusinessDay {
+    id: ID!
+    code: Int
+    name: String
+    labor: Boolean
+    status: Int
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+
+type CentralUser {
+    id: ID!
+    name: String
+    username: String
+    dni: String
+    email: String
+    phone: String
+    country_code: String
+    email_verified_at: DateTime
+    type_user: String
+    email_verified: Boolean
+    first_name: String
+    last_name: String
+    image: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+"Represents an application."
+type App {
+    "Unique primary key."
+    id: ID!
+
+    "Name of the application."
+    name: String!
+
+    "Description of the application."
+    description: String
+
+    "When the record was created."
+    created_at: DateTime!
+
+    "When the record was last updated."
+    updated_at: DateTime!
+
+    "The versions associated with this app."
+    versions: [AppVersion!]! @hasMany
+}
+
+"Represents an application version."
+type AppVersion {
+    "Unique primary key."
+    id: ID!
+
+    "The application this version belongs to."
+    app: App @belongsTo
+
+    "The platform (e.g., android, ios, web)."
+    platform: String!
+
+    "The user-friendly version name (e.g., 1.0.1)."
+    version_name: String!
+
+    "The internal version code (e.g., 101)."
+    version_code: Int!
+
+    "Notes about the release."
+    release_notes: String
+
+    "URL to the app store or a direct download link."
+    store_url: String
+
+    "Indicates if the update is mandatory."
+    force_update: Boolean!
+
+    "The date of the release."
+    release_date: DateTime!
+
+    "When the record was created."
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    download_url: String!
+}
+
+type City {
+    id: ID!
+    name: String
+    latitude: Int
+    longitude: Int
+    codigo_state: Int
+    cod_country: Int
+    country: Country @belongsTo
+    state: State @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ClosingDays {
+    id: ID!
+    date: String
+    color: String
+    branch_id: ID
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type CompanyTypeRestaurant {
+    id: ID!
+    type_restaurant_id: ID
+    typeRestaurant: TypeRestaurant @belongsTo
+    name: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type CoreCompany {
+    id: ID!
+    name: String
+    email: String
+    phone: String
+    nif: String
+    zip_code: String
+    address: String
+    website: String
+    cod_country: Int
+    cod_state: Int
+    city_id: Int
+    status: String
+    country: Country @belongsTo
+    state: State @belongsTo
+    city: City @belongsTo
+    subscriptions: [ClientSubscription!]! @hasMany
+    payment_methods: [PaymentMethodCompany!]! @hasMany
+    tenant_company: TenantCompany @hasOne
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Currency {
+    id: ID!
+    name: String
+    symbol: String
+    code: String
+    is_cryptocurrency: Boolean
+    exchange_rate: Float
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Customer {
+    id: ID!
+    user_customer_id: ID # Puede ser nulo si no hay user_customer_id asociado
+    user_customer: UserCustomer
+    createdAt: DateTime @rename(attribute: "created_at")
+    updatedAt: DateTime @rename(attribute: "updated_at")
+}
+
+type DatabaseBackup {
+    id: ID!
+    database_name: String
+    connection_name: String
+    disk: String
+    file_path: String
+    file_size: Int
+    status: String
+    message: String
+    initiated_by_user_id: ID
+    diff: String
+    date: String
+    user: CentralUser @belongsTo
+    created_at: DateTime!
+}
+
+type DefaultAccess {
+    id: ID!
+    name: String
+    user_id: ID
+    default_id: ID
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type DiningTable {
+    id: ID!
+    table_number: Int
+    qr_code: String
+    branch_id: ID
+    status: Int
+    zone_id: ID
+    description: String
+    minimum_capacity: Int
+    maximum_capacity: Int
+    join: Int
+    thumb: String
+    first_image: String
+    branch: Branch @belongsTo
+    zone: Zone @belongsTo
+    users: [TenantUser!]! @belongsToMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Item {
+    id: ID!
+    name: String
+    item_category_id: ID
+    slug: String
+    tax_id: ID
+    item_type: Int
+    price: Float
+    description: String
+    caution: String
+    status: Int
+    order: Int
+    food_prep: Int
+    prepared_by: Int
+    is_main_image: Boolean
+    thumb: String
+    variations: [ItemVariation!]! @hasMany
+    extras: [ItemExtra!]! @hasMany
+    addons: [ItemAddon!]! @hasMany
+    tax: Tax @belongsTo
+    offer: [Offer!]! @belongsToMany
+    letter: LetterSectionItem @belongsTo
+    productBranches: [ProductBranch!]! @hasMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ItemAddon {
+    id: ID!
+    item_id: ID
+    addon_item_id: ID
+    addon_item_variation: String
+    item: Item @belongsTo
+    addonItem: Item @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ItemAttribute {
+    id: ID!
+    name: String
+    status: Int
+    branch_id: ID
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ItemExtra {
+    id: ID!
+    item_id: ID
+    name: String
+    status: Int
+    price: Float
+    item: Item @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ItemVariation {
+    id: ID!
+    item_id: ID
+    item_attribute_id: ID
+    name: String
+    price: Float
+    caution: String
+    status: Int
+    convert_price: Float
+    currency_price: String
+    flat_price: String
+    item: Item @belongsTo
+    itemAttribute: ItemAttribute @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Language {
+    id: ID!
+    name: String
+    code: String
+    status: String
+    flag: String
+    image: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type LetterSection {
+    id: ID!
+    name: String
+    description: String
+    order: Int
+    status: String
+    branch_id: ID
+    items: [LetterSectionItem!]! @hasMany
+    branch: Branch @belongsTo
+    firstImage: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type LetterSectionItem {
+    id: ID!
+    item_id: ID
+    letter_section_id: ID
+    item: Item @belongsTo
+    section: LetterSection @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Menu {
+    id: ID!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFood {
+    id: ID!
+    name: String
+    slug: String
+    tax_id: ID
+    item_type: Int
+    price: Float
+    description: String
+    caution: String
+    status: Int
+    order: Int
+    food_prep: Int
+    prepared_by: Int
+    is_main_image: Boolean
+    thumb: String
+    cover: String
+    mains: [MenuFoodMain!]! @hasMany
+    salads: [MenuFoodSalad!]! @hasMany
+    starters: [MenuFoodStarter!]! @hasMany
+    drinks: [MenuFoodDrink!]! @hasMany
+    desserts: [MenuFoodDessert!]! @hasMany
+    tax: Tax @belongsTo
+    offer: [Offer!]! @belongsToMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFoodDessert {
+    id: ID!
+    menu_food_id: ID
+    name: String
+    status: Int
+    price: Float
+    food_prep: Int
+    prepared_by: Int
+    menuFood: MenuFood @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFoodDrink {
+    id: ID!
+    menu_food_id: ID
+    name: String
+    status: Int
+    price: Float
+    food_prep: Int
+    prepared_by: Int
+    menuFood: MenuFood @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFoodMain {
+    id: ID!
+    menu_food_id: ID
+    name: String
+    status: Int
+    price: Float
+    food_prep: Int
+    prepared_by: Int
+    menuFood: MenuFood @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFoodSalad {
+    id: ID!
+    menu_food_id: ID
+    name: String
+    status: Int
+    price: Float
+    food_prep: Int
+    prepared_by: Int
+    menuFood: MenuFood @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MenuFoodStarter {
+    id: ID!
+    menu_food_id: ID
+    name: String
+    status: Int
+    price: Float
+    food_prep: Int
+    prepared_by: Int
+    menuFood: MenuFood @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Offer {
+    id: ID!
+    name: String
+    slug: String
+    amount: Float
+    status: Int
+    start_date: DateTime
+    end_date: DateTime
+    title: String
+    discount: Float
+    start_time: String
+    end_time: String
+    category_id: ID
+    offert_menu_id: ID
+    offert_carta_id: ID
+    items: [Item!]! @belongsToMany
+    thumb: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type OpeningHour {
+    id: ID!
+    is_active: Boolean
+    day_of_week: String
+    hours: String
+    branch_id: ID
+    branch: Branch @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+
+
+
+type Page {
+    id: ID!
+    title: String
+    slug: String
+    description: String
+    status: String
+    image: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type PaymentMethod {
+    id: ID!
+    provider: String
+    provider_customer_id: String
+    method_type: String
+    name: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type PaymentMethodCompany {
+    id: ID!
+    company_id: ID
+    payment_method_id: ID
+    mandate_url: String
+    bank_account: String
+    paymentMethod: PaymentMethod @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ProductBranch {
+    branch_id: ID
+    item: Int
+    menu: Int
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ReservationHour {
+    id: ID!
+    is_active: Boolean
+    day_of_week: String
+    reservation_times: [String]
+    expiration_time: Int
+    opening_hour_id: ID
+    openingHour: OpeningHour @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type ResponsibleContact {
+    id: ID!
+    name: String
+    email: String
+    phone: String
+    tenant_id: ID
+    tenant: Tenant @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Service {
+    id: ID!
+    name: String
+    description: String
+    price: Float
+    billing_cycle: [String]
+    trial_period: Boolean
+    trial_duration: Int
+    is_test_instance: Boolean
+    plan: String
+    term: String
+    data: String
+    subscriptions: [ClientSubscription!]! @hasMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Setting {
+    id: ID!
+    group: String
+    key: String
+    payload: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type SiteAdmin {
+    id: ID!
+    config: String
+    branch_id: ID
+    branch: Branch @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type SocialMedia {
+    id: ID!
+    name: String
+    url: String
+    icon: String
+    is_active: Boolean
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type State {
+    id: ID!
+    name: String
+    state_code: String
+    latitude: Int
+    longitude: Int
+    codigo_state: Int
+    cod_country: Int
+    country: Country @belongsTo
+    cities: [City!]! @hasMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Storage {
+    id: ID!
+    file_id: String
+    mime_type: String
+    class_type: String
+    class_id: String
+    file_name: String
+    order: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+"Represents a subscription to a service by a company."
+type ClientSubscription {
+    id: ID!
+    company_id: ID
+    service_id: ID
+    start_date: DateTime
+    end_date: DateTime
+    status: String
+    plan: String
+    data: String
+
+    "The core company that owns this subscription."
+    company: CoreCompany @belongsTo # <-- CORRECCIÓN: Apuntar a CoreCompany
+
+    "The service being subscribed to."
+    service: Service @belongsTo
+
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Tax {
+    id: ID!
+    name: String
+    tax_rate: String
+    status: Boolean
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type TemplateEmail {
+    id: ID!
+    slug: String
+    template_id: ID
+    name_unique: String
+    category: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type TemplateEmailAction {
+    id: ID!
+    class_type: String
+    class_method: String
+    action_type: String
+    template_email_id: ID
+    templateEmail: TemplateEmail @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Tenant {
+    id: ID!
+    tenancyCompany: TenantCompany @belongsTo
+    sitio: String!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type TenantCompany {
+    id: ID!
+    tenant_id: String
+    company_id: ID
+    company: CoreCompany @belongsTo
+    tenant: Tenant @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type TenantNotification {
+    id: ID!
+    message: String
+    additional_data: String
+    sent_date: String
+    fiscalInfo: String
+    users: [TenantUser!]! @belongsToMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type TenantUser {
+    id: ID!
+    name: String
+    email: String
+    username: String
+    phone: String
+    country_code: String
+    status: String
+    nif: String
+    email_verified_at: DateTime!
+    myrole: String
+    role_name: String!
+    type_user: String
+    first_name: String
+    last_name: String
+    image: String
+    addresses: [Address!]! @hasMany
+    branches: [Branch!]! @belongsToMany
+    dining_tables: [DiningTable!]! @belongsToMany
+    notifications: [TenantNotification!]! @belongsToMany
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    branch_id: String!
+    branch_name:String!
+}
+
+type ThemeSetting {
+    id: ID!
+    logo: String
+    favicon_logo: String
+    footer_logo: String
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+
+type TypeRestaurant {
+    id: ID!
+    name: String
+    slug: String
+    description: String
+    status: Boolean
+    thumb: String
+    menuFoods: [MenuFood!]! @hasMany
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type Zone {
+    id: ID!
+    name: String
+    slug: String
+    description: String
+    status: Int
+    branch_id: ID
+    thumb: String
+    cover: String
+    branch: Branch @belongsTo
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+"Represents a user who is also a customer."
+type UserCustomer {
+    "Unique primary key."
+    id: ID!
+
+    "Name of the customer."
+    name: String
+
+    "Email of the customer."
+    email: String
+
+    "NIF/Tax ID of the customer."
+    nif: String
+
+    "Phone number of the customer."
+    phone: String
+
+    "Address of the customer."
+    address: String
+
+    "Zip code of the customer."
+    zip_code: String
+
+    "Phone country code."
+    country_code: String
+
+    "Indicates if the customer registered from a mobile device."
+    is_mobile: Boolean
+
+    "The country of the customer."
+    country: Country @belongsTo
+
+    "The city of the customer."
+    city: City @belongsTo
+
+    "When the record was created."
+    created_at: DateTime!
+
+    "When the record was last updated."
+    updated_at: DateTime!
+}
+
+"Información estándar sobre la paginación en una conexión."
+type PaginatorInfo {
+    "Número total de items en la colección."
+    total: Int!
+    "Número de la página actual."
+    currentPage: Int!
+    "Número de la última página."
+    lastPage: Int!
+    "Número de items por página."
+    perPage: Int!
+    "Cantidad de items en la página actual."
+    count: Int!
+    "Índice del primer item en la página actual."
+    firstItem: Int
+    "Índice del último item en la página actual."
+    lastItem: Int
+    "Indica si hay más páginas disponibles."
+    hasMorePages: Boolean!
+}
+
+"Paginator for Customer."
+type CustomerPaginator {
+    "List of items on the current page."
+    data: [Customer!]!
+    "Information about pagination."
+    paginatorInfo: PaginatorInfo!
+}
+
+"Paginador para UserCustomer que incluye estadísticas adicionales."
+type UserCustomerPaginator {
+    "Lista de items en la página actual."
+    data: [UserCustomer!]!
+    "Información sobre la paginación."
+    paginatorInfo: PaginatorInfo!
+    "Conteo total de usuarios registrados desde un dispositivo móvil."
+    mobileUsersCount: Int!
+    webUsersCount: Int!
+}
+
+"Indicates what fields are available at the top level of a query operation."
+type Query {
+    "List multiple user customers with pagination."
+    userCustomers(
+        first: Int = 20
+        page: Int
+        name: String
+        has_nif: Boolean
+        show_various_clients: Boolean = false
+        nif: String
+        email: String
+        phone: String
+    ): UserCustomerPaginator! @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerResolver@paginatedWithStats")
+
+    "Find a single user customer by its primary key."
+    userCustomer(
+        id: ID @eq
+        email: String @eq
+        name: String @where(operator: "ilike", key: "name")
+        nif: String @where(operator: "ilike", key: "nif")
+    ): UserCustomer @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@findByNif")
+
+    findUserCustomer(email: String @eq): UserCustomer @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@findByEmail")
+
+
+
+    "Find a single country by its primary key."
+    country(
+      id: ID @eq
+    ): Country @find(model: "App\\Models\\Country") @cache(maxAge: 604800)
+
+    "List multiple countries with pagination."
+    countries: [Country!]! @paginate(model: "App\\Models\\Country", defaultCount: 15) @cache(maxAge: 604800)
+
+    countriesById(
+      id: ID @eq
+    ): Country @find(model: "App\\Models\\Country") @cache(maxAge: 604800)
+
+    countriesByCodCountry(
+      cod_country: Int @eq
+    ): [Country!]! @paginate(model: "App\\Models\\Country", defaultCount: 15) @cache(maxAge: 604800)
+
+    countriesByEnable(
+      enable: Boolean @eq
+    ): [Country!]! @paginate(model: "App\\Models\\Country", defaultCount: 15) @cache(maxAge: 604800)
+
+    "Find a single company by its primary key."
+    company(
+      id: ID @eq
+    ): Company @find(model: "App\\Models\\Company")
+
+    "List multiple companies with pagination."
+    companies: [Company!]! @paginate(model: "App\\Models\\Company", defaultCount: 15)
+
+    "Find a single branch by its primary key."
+    branch(
+      id: ID @eq
+    ): Branch @find(model: "App\\Models\\Branch")
+
+    "List multiple branches with pagination."
+    branches: [Branch!]! @paginate(model: "App\\Models\\Branch", defaultCount: 15)
+
+    addresses: [Address!]! @paginate(model: "App\\Models\\Address", defaultCount: 15)
+    address(id: ID @eq): Address @find(model: "App\\Models\\Address")
+
+    businessDays: [BusinessDay!]! @paginate(model: "App\\Models\\BusinessDay", defaultCount: 15)
+    businessDay(id: ID @eq): BusinessDay @find(model: "App\\Models\\BusinessDay")
+
+    centralUsers: [CentralUser!]! @paginate(model: "App\\Models\\CentralUser", defaultCount: 15)
+    centralUser(id: ID @eq): CentralUser @find(model: "App\\Models\\CentralUser")
+
+    cities(
+        name: String @where(operator: "like")
+        cod_country: Int @eq
+        codigo_state: Int @eq
+    ): [City!]! @paginate(model: "App\\Models\\City", defaultCount: 15) @cache(maxAge: 604800)
+    city(id: ID @eq): City @find(model: "App\\Models\\City") @cache(maxAge: 604800)
+    citiesByCodeState(codigo_state: Int @eq): [City!]! @paginate(model: "App\\Models\\City", defaultCount: 15) @cache(maxAge: 604800)
+
+    closingDays: [ClosingDays!]! @paginate(model: "App\\Models\\ClosingDays", defaultCount: 15)
+    closingDay(id: ID @eq): ClosingDays @find(model: "App\\Models\\ClosingDays")
+
+    companyTypeRestaurants: [CompanyTypeRestaurant!]! @paginate(model: "App\\Models\\CompanyTypeRestaurant", defaultCount: 15)
+    companyTypeRestaurant(id: ID @eq): CompanyTypeRestaurant @find(model: "App\\Models\\CompanyTypeRestaurant")
+
+    coreCompanies: [CoreCompany!]! @paginate(model: "App\\Models\\CoreCompany", defaultCount: 15)
+    coreCompany(id: ID @eq): CoreCompany @find(model: "App\\Models\\CoreCompany")
+
+    currencies: [Currency!]! @paginate(model: "App\\Models\\Currency", defaultCount: 15)
+    currency(id: ID @eq): Currency @find(model: "App\\Models\\Currency")
+
+    customers(
+      name: String
+      nif: String
+      email: String
+      phone: String
+      first: Int = 15
+      page: Int
+    ): CustomerPaginator! @field(resolver: "App\\GraphQL\\Resolvers\\CustomerResolver@resolve")
+
+    customer(id: ID @eq): Customer @find(model: "App\\Models\\Customer")
+
+    databaseBackups: [DatabaseBackup!]! @paginate(model: "App\\Models\\DatabaseBackup", defaultCount: 15)
+    databaseBackup(id: ID @eq): DatabaseBackup @find(model: "App\\Models\\DatabaseBackup")
+
+    defaultAccesses: [DefaultAccess!]! @paginate(model: "App\\Models\\DefaultAccess", defaultCount: 15)
+    defaultAccess(id: ID @eq): DefaultAccess @find(model: "App\\Models\\DefaultAccess")
+
+
+    diningTables: [DiningTable!]! @paginate(model: "App\\Models\\DiningTable", defaultCount: 15)
+    diningTable(id: ID @eq): DiningTable @find(model: "App\\Models\\DiningTable")
+
+
+    items: [Item!]! @paginate(model: "App\\Models\\Item", defaultCount: 15)
+    item(id: ID @eq): Item @find(model: "App\\Models\\Item")
+
+    itemAddons: [ItemAddon!]! @paginate(model: "App\\Models\\ItemAddon", defaultCount: 15)
+    itemAddon(id: ID @eq): ItemAddon @find(model: "App\\Models\\ItemAddon")
+
+    itemAttributes: [ItemAttribute!]! @paginate(model: "App\\Models\\ItemAttribute", defaultCount: 15)
+    itemAttribute(id: ID @eq): ItemAttribute @find(model: "App\\Models\\ItemAttribute")
+
+    itemExtras: [ItemExtra!]! @paginate(model: "App\\Models\\ItemExtra", defaultCount: 15)
+    itemExtra(id: ID @eq): ItemExtra @find(model: "App\\Models\\ItemExtra")
+
+    itemVariations: [ItemVariation!]! @paginate(model: "App\\Models\\ItemVariation", defaultCount: 15)
+    itemVariation(id: ID @eq): ItemVariation @find(model: "App\\Models\\ItemVariation")
+
+    languages: [Language!]! @paginate(model: "App\\Models\\Language", defaultCount: 15)
+    language(id: ID @eq): Language @find(model: "App\\Models\\Language")
+
+    letterSections: [LetterSection!]! @paginate(model: "App\\Models\\LetterSection", defaultCount: 15)
+    letterSection(id: ID @eq): LetterSection @find(model: "App\\Models\\LetterSection")
+
+    letterSectionItems: [LetterSectionItem!]! @paginate(model: "App\\Models\\LetterSectionItem", defaultCount: 15)
+    letterSectionItem(id: ID @eq): LetterSectionItem @find(model: "App\\Models\\LetterSectionItem")
+
+    menus: [Menu!]! @paginate(model: "App\\Models\\Menu", defaultCount: 15)
+    menu(id: ID @eq): Menu @find(model: "App\\Models\\Menu")
+
+    menuFoods: [MenuFood!]! @paginate(model: "App\\Models\\MenuFood", defaultCount: 15)
+    menuFood(id: ID @eq): MenuFood @find(model: "App\\Models\\MenuFood")
+
+    menuFoodDesserts: [MenuFoodDessert!]! @paginate(model: "App\\Models\\MenuFoodDessert", defaultCount: 15)
+    menuFoodDessert(id: ID @eq): MenuFoodDessert @find(model: "App\\Models\\MenuFoodDessert")
+
+    menuFoodDrinks: [MenuFoodDrink!]! @paginate(model: "App\\Models\\MenuFoodDrink", defaultCount: 15)
+    menuFoodDrink(id: ID @eq): MenuFoodDrink @find(model: "App\\Models\\MenuFoodDrink")
+
+    menuFoodMains: [MenuFoodMain!]! @paginate(model: "App\\Models\\MenuFoodMain", defaultCount: 15)
+    menuFoodMain(id: ID @eq): MenuFoodMain @find(model: "App\\Models\\MenuFoodMain")
+
+    menuFoodSalads: [MenuFoodSalad!]! @paginate(model: "App\\Models\\MenuFoodSalad", defaultCount: 15)
+    menuFoodSalad(id: ID @eq): MenuFoodSalad @find(model: "App\\Models\\MenuFoodSalad")
+
+    menuFoodStarters: [MenuFoodStarter!]! @paginate(model: "App\\Models\\MenuFoodStarter", defaultCount: 15)
+    menuFoodStarter(id: ID @eq): MenuFoodStarter @find(model: "App\\Models\\MenuFoodStarter")
+
+    offers: [Offer!]! @paginate(model: "App\\Models\\Offer", defaultCount: 15)
+    offer(id: ID @eq): Offer @find(model: "App\\Models\\Offer")
+
+    openingHours: [OpeningHour!]! @paginate(model: "App\\Models\\OpeningHour", defaultCount: 15)
+    openingHour(id: ID @eq): OpeningHour @find(model: "App\\Models\\OpeningHour")
+
+
+    pages: [Page!]! @paginate(model: "App\\Models\\Page", defaultCount: 15)
+    page(
+      id: ID @eq
+      title: String @where(operator: "ilike", key: "title")
+    ): Page @find(model: "App\\Models\\Page")
+
+    paymentMethods: [PaymentMethod!]! @paginate(model: "App\\Models\\PaymentMethod", defaultCount: 15)
+    paymentMethod(id: ID @eq): PaymentMethod @find(model: "App\\Models\\PaymentMethod")
+
+    paymentMethodCompanies: [PaymentMethodCompany!]! @paginate(model: "App\\Models\\PaymentMethodCompany", defaultCount: 15)
+    paymentMethodCompany(id: ID @eq): PaymentMethodCompany @find(model: "App\\Models\\PaymentMethodCompany")
+
+    productBranches: [ProductBranch!]! @paginate(model: "App\\Models\\ProductBranch", defaultCount: 15)
+    productBranch(id: ID @eq): ProductBranch @find(model: "App\\Models\\ProductBranch")
+
+    reservationHours: [ReservationHour!]! @paginate(model: "App\\Models\\ReservationHour", defaultCount: 15)
+    reservationHour(id: ID @eq): ReservationHour @find(model: "App\\Models\\ReservationHour")
+
+    responsibleContacts: [ResponsibleContact!]! @paginate(model: "App\\Models\\ResponsibleContact", defaultCount: 15)
+    responsibleContact(id: ID @eq): ResponsibleContact @find(model: "App\\Models\\ResponsibleContact")
+
+    services: [Service!]! @paginate(model: "App\\Models\\Service", defaultCount: 15)
+    service(id: ID @eq): Service @find(model: "App\\Models\\Service")
+
+    settings: [Setting!]! @paginate(model: "App\\Models\\Setting", defaultCount: 15)
+    setting(id: ID @eq): Setting @find(model: "App\\Models\\Setting")
+
+    siteAdmins: [SiteAdmin!]! @paginate(model: "App\\Models\\SiteAdmin", defaultCount: 15)
+    siteAdmin(id: ID @eq): SiteAdmin @find(model: "App\\Models\\SiteAdmin")
+
+    socialMedias: [SocialMedia!]! @paginate(model: "App\\Models\\SocialMedia", defaultCount: 15)
+    socialMedia(id: ID @eq): SocialMedia @find(model: "App\\Models\\SocialMedia")
+
+    states: [State!]! @paginate(model: "App\\Models\\State", defaultCount: 15) @cache(maxAge: 604800)
+    state(id: ID @eq): State @find(model: "App\\Models\\State") @cache(maxAge: 604800)
+    statesByCodCountry(cod_country: Int @eq): [State!]! @paginate(model: "App\\Models\\State", defaultCount: 15) @cache(maxAge: 604800)
+
+    storages: [Storage!]! @paginate(model: "App\\Models\\Storage", defaultCount: 15)
+    storage(id: ID @eq): Storage @find(model: "App\\Models\\Storage")
+
+    subscriptions: [ClientSubscription!]! @paginate(model: "App\\Models\\ClientSubscription", defaultCount: 15)
+    subscription(id: ID @eq): ClientSubscription @find(model: "App\\Models\\ClientSubscription")
+
+    taxes: [Tax!]! @paginate(model: "App\\Models\\Tax", defaultCount: 15)
+    tax(id: ID @eq): Tax @find(model: "App\\Models\\Tax")
+
+    templateEmails: [TemplateEmail!]! @paginate(model: "App\\Models\\TemplateEmail", defaultCount: 15)
+    templateEmail(id: ID @eq): TemplateEmail @find(model: "App\\Models\\TemplateEmail")
+
+    templateEmailActions: [TemplateEmailAction!]! @paginate(model: "App\\Models\\TemplateEmailAction", defaultCount: 15)
+    templateEmailAction(id: ID @eq): TemplateEmailAction @find(model: "App\\Models\\TemplateEmailAction")
+
+    tenants: [Tenant!]! @paginate(model: "App\\Models\\Tenant", defaultCount: 15)
+    tenant(id: ID @eq): Tenant @find(model: "App\\Models\\Tenant")
+
+    tenantCompanies: [TenantCompany!]! @paginate(model: "App\\Models\\TenantCompany", defaultCount: 15)
+    tenantCompany(id: ID @eq): TenantCompany @find(model: "App\\Models\\TenantCompany")
+
+    tenantNotifications: [TenantNotification!]! @paginate(model: "App\\Models\\TenantNotification", defaultCount: 15)
+    tenantNotification(id: ID @eq): TenantNotification @find(model: "App\\Models\\TenantNotification")
+
+    tenantUsers: [TenantUser!]! @paginate(model: "App\\Models\\TenantUser", defaultCount: 15)
+    tenantUser(id: ID @eq): TenantUser @find(model: "App\\Models\\TenantUser")
+
+    themeSettings: [ThemeSetting!]! @paginate(model: "App\\Models\\ThemeSetting", defaultCount: 15)
+    themeSetting(id: ID @eq): ThemeSetting @find(model: "App\\Models\\ThemeSetting")
+
+    typeRestaurants(
+        is_products: Boolean @scope(name: "isProducts")
+        status: Boolean @eq
+    ): [TypeRestaurant!]! @paginate(model: "App\\Models\\TypeRestaurant", defaultCount: 15) @cache(maxAge: 86400)
+    typeRestaurant(id: ID @eq): TypeRestaurant @find(model: "App\\Models\\TypeRestaurant")
+
+    zones: [Zone!]! @paginate(model: "App\\Models\\Zone", defaultCount: 15)
+    zone(id: ID @eq): Zone @find(model: "App\\Models\\Zone")
+
+    "Get the latest version of an application by its name."
+    latestAppVersion(
+        name: String! @rules(apply: ["required", "string", "exists:pgsql.apps,name"])
+        platform: String! @rules(apply: ["required", "string", "in:android,ios,windows,linux,web,macos"])
+    ): AppVersion @field(resolver: "App\\GraphQL\\Resolvers\\AppVersionResolver@latest")
+}
+
+# Tipos de entrada para la creación
+input CreateUserCustomerInput {
+    name: String
+    email: String
+    nif: String
+    phone: String
+    address: String
+    zip_code: String
+    country_code: String
+    is_mobile: Boolean
+    cod_country: Int
+    codigo_state: Int
+    city_id: Int
+}
+input UpdateUserCustomerInput {
+  name: String
+  email: String
+  nif: String
+  phone: String
+  address: String
+  zip_code: String
+  status: Int
+  city_id: Int
+  cod_country: Int
+  cod_state: Int
+  country_code: String
+  is_mobile: Boolean
+}
+
+input LoginUserCustomerInput {
+    email: String! @rules(apply: ["required", "email"])
+    password: String! @rules(apply: ["required"])
+}
+
+input CreateUserCustomerWithPasswordInput {
+    name: String! @rules(apply: ["required", "string", "max:255"])
+    email: String! @rules(apply: ["required", "email", "max:255"])
+    password: String! @rules(apply: ["required", "string", "min:8"])
+}
+
+input LoginEmployeeInput {
+   company_name: String! @rules(apply: ["required"])
+   email: String! @rules(apply: ["required", "email"])
+   password: String! @rules(apply: ["required"])
+}
+
+type AuthPayloadUserCustomer {
+    token: String!
+    user: UserCustomer!
+}
+ # 1. Define un tipo de respuesta para la autenticación
+type AuthPayload {
+  token: String!
+  user: TenantUser!
+  tenant: Tenant!
+}
+
+input recoveryPasswordInput {
+  email: String! @rules(apply: ["required", "email"])
+  company_name: String
+}
+input recoveryPasswordCustomerInput {
+  email: String! @rules(apply: ["required", "email"])
+}
+
+"Indicates what fields are available at the top level of a mutation operation."
+type Mutation {
+    loginUserCustomer(input: LoginUserCustomerInput! @spread): AuthPayloadUserCustomer! @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@login")
+    createUserCustomerWithPassword(input: CreateUserCustomerWithPasswordInput! @spread): UserCustomer! @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@createWithPassword")
+    "Create a new user customer."
+    createUserCustomer(
+        name: String
+        email: String
+        nif: String
+        phone: String
+        address: String
+        zip_code: String!
+        city_id: Int
+        cod_country: Int
+        cod_state: Int
+        country_code: String
+        is_mobile: Boolean
+    ): UserCustomer @create(model: "App\\Models\\UserCustomer")
+
+    "Consulta o crea un usuario por NIF. Si existe, lo devuelve; si no, lo crea y devuelve."
+    findOrCreateUserCustomerByNif(
+        input: CreateUserCustomerInput!
+    ): UserCustomer! @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@findOrCreate")
+
+    "Update an existing user customer."
+    updateUserCustomer(
+        id: ID!
+        input: UpdateUserCustomerInput
+    ): UserCustomer @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@update2")
+
+    loginEmployee(input: LoginEmployeeInput! @spread): AuthPayload @field(resolver: "App\\GraphQL\\Resolvers\\EmployeeResolver@login")
+
+
+    "Delete a user customer."
+    deleteUserCustomer(
+        id: ID!
+    ): UserCustomer @delete(model: "App\\Models\\UserCustomer")
+
+    "Create a new company."
+    createCompany(
+        name: String! @rules(apply: ["required", "string", "max:255"])
+        email: String @rules(apply: ["email", "max:255"])
+        phone: String @rules(apply: ["max:255"])
+        nif: String @rules(apply: ["max:255"])
+        zip_code: String @rules(apply: ["max:255"])
+        address: String @rules(apply: ["max:255"])
+        website: String @rules(apply: ["max:255"])
+        cod_country: Int
+        cod_state: Int
+        city_id: Int
+    ): Company @create(model: "App\\Models\\Company")
+
+    "Update an existing company."
+    updateCompany(
+        id: ID!
+        name: String @rules(apply: ["string", "max:255"])
+        email: String @rules(apply: ["email", "max:255"])
+        phone: String @rules(apply: ["max:255"])
+        nif: String @rules(apply: ["max:255"])
+        zip_code: String @rules(apply: ["max:255"])
+        address: String @rules(apply: ["max:255"])
+        website: String @rules(apply: ["max:255"])
+        cod_country: Int
+        cod_state: Int
+        city_id: Int
+    ): Company @update(model: "App\\Models\\Company")
+
+    "Delete a company."
+    deleteCompany(
+        id: ID!
+    ): Company @delete(model: "App\\Models\\Company")
+
+    "Create a new branch."
+    createBranch(
+        name: String! @rules(apply: ["required", "string", "max:255"])
+        email: String @rules(apply: ["email", "max:255"])
+        phone: String @rules(apply: ["max:255"])
+        latitude: String @rules(apply: ["max:255"])
+        longitude: String @rules(apply: ["max:255"])
+        zip_code: String @rules(apply: ["max:255"])
+        address: String @rules(apply: ["max:255"])
+        status: Int
+        company_id: ID
+        city_id: Int
+        cod_country: Int
+        cod_state: Int
+    ): Branch @create(model: "App\\Models\\Branch")
+
+    "Update an existing branch."
+    updateBranch(
+        id: ID!
+        name: String @rules(apply: ["string", "max:255"])
+        email: String @rules(apply: ["email", "max:255"])
+        phone: String @rules(apply: ["max:255"])
+        latitude: String @rules(apply: ["max:255"])
+        longitude: String @rules(apply: ["max:255"])
+        zip_code: String @rules(apply: ["max:255"])
+        address: String @rules(apply: ["max:255"])
+        status: Int
+        company_id: ID
+        city_id: Int
+        cod_country: Int
+        cod_state: Int
+    ): Branch @update(model: "App\\Models\\Branch")
+
+    "Delete a branch."
+    deleteBranch(
+        id: ID!
+    ): Branch @delete(model: "App\\Models\\Branch")
+
+    createAddress(label: String, address: String, user_id: ID, apartment: String, latitude: String, longitude: String, population: String, postal_code: String, province: String): Address @create(model: "App\\Models\\Address")
+    updateAddress(id: ID!, label: String, address: String, user_id: ID, apartment: String, latitude: String, longitude: String, population: String, postal_code: String, province: String): Address @update(model: "App\\Models\\Address")
+    deleteAddress(id: ID!, label: String, address: String, user_id: ID, apartment: String, latitude: String, longitude: String, population: String, postal_code: String, province: String): Address @delete(model: "App\\Models\\Address")
+
+    createBusinessDay(code: Int, name: String, labor: Boolean, status: Int): BusinessDay @create(model: "App\\Models\\BusinessDay")
+    updateBusinessDay(id: ID!, code: Int, name: String, labor: Boolean, status: Int): BusinessDay @update(model: "App\\Models\\BusinessDay")
+    deleteBusinessDay(id: ID!, code: Int, name: String, labor: Boolean, status: Int): BusinessDay @delete(model: "App\\Models\\BusinessDay")
+
+    createCentralUser(name: String, username: String, dni: String, email: String, phone: String, country_code: String, email_verified_at: DateTime): CentralUser @create(model: "App\\Models\\CentralUser")
+    updateCentralUser(id: ID!, name: String, username: String, dni: String, email: String, phone: String, country_code: String, email_verified_at: DateTime): CentralUser @update(model: "App\\Models\\CentralUser")
+    deleteCentralUser(id: ID!, name: String, username: String, dni: String, email: String, phone: String, country_code: String, email_verified_at: DateTime): CentralUser @delete(model: "App\\Models\\CentralUser")
+
+    createCity(name: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): City @create(model: "App\\Models\\City")
+    updateCity(id: ID!, name: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): City @update(model: "App\\Models\\City")
+    deleteCity(id: ID!, name: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): City @delete(model: "App\\Models\\City")
+
+    createClosingDays(date: String, color: String, branch_id: ID): ClosingDays @create(model: "App\\Models\\ClosingDays")
+    updateClosingDays(id: ID!, date: String, color: String, branch_id: ID): ClosingDays @update(model: "App\\Models\\ClosingDays")
+    deleteClosingDays(id: ID!, date: String, color: String, branch_id: ID): ClosingDays @delete(model: "App\\Models\\ClosingDays")
+
+    createCompanyTypeRestaurant(type_restaurant_id: ID): CompanyTypeRestaurant @create(model: "App\\Models\\CompanyTypeRestaurant")
+    updateCompanyTypeRestaurant(id: ID!, type_restaurant_id: ID): CompanyTypeRestaurant @update(model: "App\\Models\\CompanyTypeRestaurant")
+    deleteCompanyTypeRestaurant(id: ID!, type_restaurant_id: ID): CompanyTypeRestaurant @delete(model: "App\\Models\\CompanyTypeRestaurant")
+
+    createCoreCompany(name: String, email: String, phone: String, nif: String, zip_code: String, address: String, website: String, cod_country: Int, cod_state: Int, city_id: Int, status: String): CoreCompany @create(model: "App\\Models\\CoreCompany")
+    updateCoreCompany(id: ID!, name: String, email: String, phone: String, nif: String, zip_code: String, address: String, website: String, cod_country: Int, cod_state: Int, city_id: Int, status: String): CoreCompany @update(model: "App\\Models\\CoreCompany")
+    deleteCoreCompany(id: ID!, name: String, email: String, phone: String, nif: String, zip_code: String, address: String, website: String, cod_country: Int, cod_state: Int, city_id: Int, status: String): CoreCompany @delete(model: "App\\Models\\CoreCompany")
+
+    createCurrency(name: String, symbol: String, code: String, is_cryptocurrency: Boolean, exchange_rate: Float): Currency @create(model: "App\\Models\\Currency")
+    updateCurrency(id: ID!, name: String, symbol: String, code: String, is_cryptocurrency: Boolean, exchange_rate: Float): Currency @update(model: "App\\Models\\Currency")
+    deleteCurrency(id: ID!, name: String, symbol: String, code: String, is_cryptocurrency: Boolean, exchange_rate: Float): Currency @delete(model: "App\\Models\\Currency")
+
+    createCustomer(name: String, email: String, nif: String, phone: String, address: String, zip_code: String, status: Int, country_code: String, city_id: Int, cod_country: Int, cod_state: Int): Customer @create(model: "App\\Models\\Customer")
+    updateCustomer(id: ID!, name: String, email: String, nif: String, phone: String, address: String, zip_code: String, status: Int, country_code: String, city_id: Int, cod_country: Int, cod_state: Int): Customer @update(model: "App\\Models\\Customer")
+    deleteCustomer(id: ID!, name: String, email: String, nif: String, phone: String, address: String, zip_code: String, status: Int, country_code: String, city_id: Int, cod_country: Int, cod_state: Int): Customer @delete(model: "App\\Models\\Customer")
+
+    createDatabaseBackup(database_name: String, connection_name: String, disk: String, file_path: String, file_size: Int, status: String, message: String, initiated_by_user_id: ID): DatabaseBackup @create(model: "App\\Models\\DatabaseBackup")
+    updateDatabaseBackup(id: ID!, database_name: String, connection_name: String, disk: String, file_path: String, file_size: Int, status: String, message: String, initiated_by_user_id: ID): DatabaseBackup @update(model: "App\\Models\\DatabaseBackup")
+    deleteDatabaseBackup(id: ID!, database_name: String, connection_name: String, disk: String, file_path: String, file_size: Int, status: String, message: String, initiated_by_user_id: ID): DatabaseBackup @delete(model: "App\\Models\\DatabaseBackup")
+
+    createDefaultAccess(name: String, user_id: ID, default_id: ID): DefaultAccess @create(model: "App\\Models\\DefaultAccess")
+    updateDefaultAccess(id: ID!, name: String, user_id: ID, default_id: ID): DefaultAccess @update(model: "App\\Models\\DefaultAccess")
+    deleteDefaultAccess(id: ID!, name: String, user_id: ID, default_id: ID): DefaultAccess @delete(model: "App\\Models\\DefaultAccess")
+
+    createDiningTable(table_number: Int, qr_code: String, branch_id: ID, status: Int, zone_id: ID, description: String, minimum_capacity: Int, maximum_capacity: Int, join: Int): DiningTable @create(model: "App\\Models\\DiningTable")
+    updateDiningTable(id: ID!, table_number: Int, qr_code: String, branch_id: ID, status: Int, zone_id: ID, description: String, minimum_capacity: Int, maximum_capacity: Int, join: Int): DiningTable @update(model: "App\\Models\\DiningTable")
+    deleteDiningTable(id: ID!, table_number: Int, qr_code: String, branch_id: ID, status: Int, zone_id: ID, description: String, minimum_capacity: Int, maximum_capacity: Int, join: Int): DiningTable @delete(model: "App\\Models\\DiningTable")
+
+    createItem(name: String, item_category_id: ID, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): Item @create(model: "App\\Models\\Item")
+    updateItem(id: ID!, name: String, item_category_id: ID, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): Item @update(model: "App\\Models\\Item")
+    deleteItem(id: ID!, name: String, item_category_id: ID, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): Item @delete(model: "App\\Models\\Item")
+
+    createItemAddon(item_id: ID, addon_item_id: ID, addon_item_variation: String): ItemAddon @create(model: "App\\Models\\ItemAddon")
+    updateItemAddon(id: ID!, item_id: ID, addon_item_id: ID, addon_item_variation: String): ItemAddon @update(model: "App\\Models\\ItemAddon")
+    deleteItemAddon(id: ID!, item_id: ID, addon_item_id: ID, addon_item_variation: String): ItemAddon @delete(model: "App\\Models\\ItemAddon")
+
+    createItemAttribute(name: String, status: Int, branch_id: ID): ItemAttribute @create(model: "App\\Models\\ItemAttribute")
+    updateItemAttribute(id: ID!, name: String, status: Int, branch_id: ID): ItemAttribute @update(model: "App\\Models\\ItemAttribute")
+    deleteItemAttribute(id: ID!, name: String, status: Int, branch_id: ID): ItemAttribute @delete(model: "App\\Models\\ItemAttribute")
+
+    createItemExtra(item_id: ID, name: String, status: Int, price: Float): ItemExtra @create(model: "App\\Models\\ItemExtra")
+    updateItemExtra(id: ID!, item_id: ID, name: String, status: Int, price: Float): ItemExtra @update(model: "App\\Models\\ItemExtra")
+    deleteItemExtra(id: ID!, item_id: ID, name: String, status: Int, price: Float): ItemExtra @delete(model: "App\\Models\\ItemExtra")
+
+    createItemVariation(item_id: ID, item_attribute_id: ID, name: String, price: Float, caution: String, status: Int): ItemVariation @create(model: "App\\Models\\ItemVariation")
+    updateItemVariation(id: ID!, item_id: ID, item_attribute_id: ID, name: String, price: Float, caution: String, status: Int): ItemVariation @update(model: "App\\Models\\ItemVariation")
+    deleteItemVariation(id: ID!, item_id: ID, item_attribute_id: ID, name: String, price: Float, caution: String, status: Int): ItemVariation @delete(model: "App\\Models\\ItemVariation")
+
+    createLanguage(name: String, code: String, status: String, flag: String): Language @create(model: "App\\Models\\Language")
+    updateLanguage(id: ID!, name: String, code: String, status: String, flag: String): Language @update(model: "App\\Models\\Language")
+    deleteLanguage(id: ID!, name: String, code: String, status: String, flag: String): Language @delete(model: "App\\Models\\Language")
+
+    createLetterSection(name: String, description: String, order: Int, status: String, branch_id: ID): LetterSection @create(model: "App\\Models\\LetterSection")
+    updateLetterSection(id: ID!, name: String, description: String, order: Int, status: String, branch_id: ID): LetterSection @update(model: "App\\Models\\LetterSection")
+    deleteLetterSection(id: ID!, name: String, description: String, order: Int, status: String, branch_id: ID): LetterSection @delete(model: "App\\Models\\LetterSection")
+
+    createLetterSectionItem(item_id: ID, letter_section_id: ID): LetterSectionItem @create(model: "App\\Models\\LetterSectionItem")
+    updateLetterSectionItem(id: ID!, item_id: ID, letter_section_id: ID): LetterSectionItem @update(model: "App\\Models\\LetterSectionItem")
+    deleteLetterSectionItem(id: ID!, item_id: ID, letter_section_id: ID): LetterSectionItem @delete(model: "App\\Models\\LetterSectionItem")
+
+    createMenu: Menu @create(model: "App\\Models\\Menu")
+    updateMenu(id: ID!): Menu @update(model: "App\\Models\\Menu")
+    deleteMenu(id: ID!): Menu @delete(model: "App\\Models\\Menu")
+
+    createMenuFood(name: String, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): MenuFood @create(model: "App\\Models\\MenuFood")
+    updateMenuFood(id: ID!, name: String, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): MenuFood @update(model: "App\\Models\\MenuFood")
+    deleteMenuFood(id: ID!, name: String, slug: String, tax_id: ID, item_type: Int, price: Float, description: String, caution: String, status: Int, order: Int, food_prep: Int, prepared_by: Int, is_main_image: Boolean): MenuFood @delete(model: "App\\Models\\MenuFood")
+
+    createMenuFoodDessert(menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDessert @create(model: "App\\Models\\MenuFoodDessert")
+    updateMenuFoodDessert(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDessert @update(model: "App\\Models\\MenuFoodDessert")
+    deleteMenuFoodDessert(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDessert @delete(model: "App\\Models\\MenuFoodDessert")
+
+    createMenuFoodDrink(menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDrink @create(model: "App\\Models\\MenuFoodDrink")
+    updateMenuFoodDrink(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDrink @update(model: "App\\Models\\MenuFoodDrink")
+    deleteMenuFoodDrink(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodDrink @delete(model: "App\\Models\\MenuFoodDrink")
+
+    createMenuFoodMain(menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodMain @create(model: "App\\Models\\MenuFoodMain")
+    updateMenuFoodMain(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodMain @update(model: "App\\Models\\MenuFoodMain")
+    deleteMenuFoodMain(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodMain @delete(model: "App\\Models\\MenuFoodMain")
+
+    createMenuFoodSalad(menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodSalad @create(model: "App\\Models\\MenuFoodSalad")
+    updateMenuFoodSalad(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodSalad @update(model: "App\\Models\\MenuFoodSalad")
+    deleteMenuFoodSalad(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodSalad @delete(model: "App\\Models\\MenuFoodSalad")
+
+    createMenuFoodStarter(menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodStarter @create(model: "App\\Models\\MenuFoodStarter")
+    updateMenuFoodStarter(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodStarter @update(model: "App\\Models\\MenuFoodStarter")
+    deleteMenuFoodStarter(id: ID!, menu_food_id: ID, name: String, status: Int, price: Float, food_prep: Int, prepared_by: Int): MenuFoodStarter @delete(model: "App\\Models\\MenuFoodStarter")
+
+    createOffer(name: String, slug: String, amount: Float, status: Int, start_date: DateTime, end_date: DateTime, title: String, discount: Float, start_time: String, end_time: String, category_id: ID, offert_menu_id: ID, offert_carta_id: ID): Offer @create(model: "App\\Models\\Offer")
+    updateOffer(id: ID!, name: String, slug: String, amount: Float, status: Int, start_date: DateTime, end_date: DateTime, title: String, discount: Float, start_time: String, end_time: String, category_id: ID, offert_menu_id: ID, offert_carta_id: ID): Offer @update(model: "App\\Models\\Offer")
+    deleteOffer(id: ID!, name: String, slug: String, amount: Float, status: Int, start_date: DateTime, end_date: DateTime, title: String, discount: Float, start_time: String, end_time: String, category_id: ID, offert_menu_id: ID, offert_carta_id: ID): Offer @delete(model: "App\\Models\\Offer")
+
+    createOpeningHour(is_active: Boolean, day_of_week: String, hours: [String], branch_id: ID): OpeningHour @create(model: "App\\Models\\OpeningHour")
+    updateOpeningHour(id: ID!, is_active: Boolean, day_of_week: String, hours: [String], branch_id: ID): OpeningHour @update(model: "App\\Models\\OpeningHour")
+    deleteOpeningHour(id: ID!, is_active: Boolean, day_of_week: String, hours: [String], branch_id: ID): OpeningHour @delete(model: "App\\Models\\OpeningHour")
+
+
+    createPage(title: String, slug: String, description: String, status: String): Page @create(model: "App\\Models\\Page")
+    updatePage(id: ID!, title: String, slug: String, description: String, status: String): Page @update(model: "App\\Models\\Page")
+    deletePage(id: ID!, title: String, slug: String, description: String, status: String): Page @delete(model: "App\\Models\\Page")
+
+    createPaymentMethod(provider: String, provider_customer_id: String, method_type: String): PaymentMethod @create(model: "App\\Models\\PaymentMethod")
+    updatePaymentMethod(id: ID!, provider: String, provider_customer_id: String, method_type: String): PaymentMethod @update(model: "App\\Models\\PaymentMethod")
+    deletePaymentMethod(id: ID!, provider: String, provider_customer_id: String, method_type: String): PaymentMethod @delete(model: "App\\Models\\PaymentMethod")
+
+    createPaymentMethodCompany(company_id: ID, payment_method_id: ID, mandate_url: String): PaymentMethodCompany @create(model: "App\\Models\\PaymentMethodCompany")
+    updatePaymentMethodCompany(id: ID!, company_id: ID, payment_method_id: ID, mandate_url: String): PaymentMethodCompany @update(model: "App\\Models\\PaymentMethodCompany")
+    deletePaymentMethodCompany(id: ID!, company_id: ID, payment_method_id: ID, mandate_url: String): PaymentMethodCompany @delete(model: "App\\Models\\PaymentMethodCompany")
+
+    createProductBranch(branch_id: ID, item: Int, menu: Int): ProductBranch @create(model: "App\\Models\\ProductBranch")
+    updateProductBranch(id: ID!, branch_id: ID, item: Int, menu: Int): ProductBranch @update(model: "App\\Models\\ProductBranch")
+    deleteProductBranch(id: ID!, branch_id: ID, item: Int, menu: Int): ProductBranch @delete(model: "App\\Models\\ProductBranch")
+
+    createReservationHour(is_active: Boolean, day_of_week: String, reservation_times: [String], expiration_time: Int, opening_hour_id: ID): ReservationHour @create(model: "App\\Models\\ReservationHour")
+    updateReservationHour(id: ID!, is_active: Boolean, day_of_week: String, reservation_times: [String], expiration_time: Int, opening_hour_id: ID): ReservationHour @update(model: "App\\Models\\ReservationHour")
+    deleteReservationHour(id: ID!, is_active: Boolean, day_of_week: String, reservation_times: [String], expiration_time: Int, opening_hour_id: ID): ReservationHour @delete(model: "App\\Models\\ReservationHour")
+
+    createResponsibleContact(name: String, email: String, phone: String, tenant_id: ID): ResponsibleContact @create(model: "App\\Models\\ResponsibleContact")
+    updateResponsibleContact(id: ID!, name: String, email: String, phone: String, tenant_id: ID): ResponsibleContact @update(model: "App\\Models\\ResponsibleContact")
+    deleteResponsibleContact(id: ID!, name: String, email: String, phone: String, tenant_id: ID): ResponsibleContact @delete(model: "App\\Models\\ResponsibleContact")
+
+    recoveryPassword(input: recoveryPasswordInput @spread): TenantUser @field(resolver: "App\\GraphQL\\Resolvers\\EmployeeResolver@recoveryPassword")
+    recoveryPasswordCustomer(email: String! @rules(apply: ["required", "email"])): UserCustomer @field(resolver: "App\\GraphQL\\Resolvers\\UserCustomerMutator@recoveryPassword")
+
+    createService(name: String, description: String, price: Float, billing_cycle: [String], trial_period: Boolean, trial_duration: Int, is_test_instance: Boolean, plan: String, term: String, data: String): Service @create(model: "App\\Models\\Service")
+    updateService(id: ID!, name: String, description: String, price: Float, billing_cycle: [String], trial_period: Boolean, trial_duration: Int, is_test_instance: Boolean, plan: String, term: String, data: String): Service @update(model: "App\\Models\\Service")
+    deleteService(id: ID!, name: String, description: String, price: Float, billing_cycle: [String], trial_period: Boolean, trial_duration: Int, is_test_instance: Boolean, plan: String, term: String, data: String): Service @delete(model: "App\\Models\\Service")
+
+    createSetting(group: String, key: String, payload: String): Setting @create(model: "App\\Models\\Setting")
+    updateSetting(id: ID!, group: String, key: String, payload: String): Setting @update(model: "App\\Models\\Setting")
+    deleteSetting(id: ID!, group: String, key: String, payload: String): Setting @delete(model: "App\\Models\\Setting")
+
+    createSiteAdmin(config: String, branch_id: ID): SiteAdmin @create(model: "App\\Models\\SiteAdmin")
+    updateSiteAdmin(id: ID!, config: String, branch_id: ID): SiteAdmin @update(model: "App\\Models\\SiteAdmin")
+    deleteSiteAdmin(id: ID!, config: String, branch_id: ID): SiteAdmin @delete(model: "App\\Models\\SiteAdmin")
+
+    createSocialMedia(name: String, url: String, icon: String, is_active: Boolean): SocialMedia @create(model: "App\\Models\\SocialMedia")
+    updateSocialMedia(id: ID!, name: String, url: String, icon: String, is_active: Boolean): SocialMedia @update(model: "App\\Models\\SocialMedia")
+    deleteSocialMedia(id: ID!, name: String, url: String, icon: String, is_active: Boolean): SocialMedia @delete(model: "App\\Models\\SocialMedia")
+
+    createState(name: String, state_code: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): State @create(model: "App\\Models\\State")
+    updateState(id: ID!, name: String, state_code: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): State @update(model: "App\\Models\\State")
+    deleteState(id: ID!, name: String, state_code: String, latitude: Int, longitude: Int, codigo_state: Int, cod_country: Int): State @delete(model: "App\\Models\\State")
+
+    createStorage(file_id: String, mime_type: String, class_type: String, class_id: String, file_name: String, order: String): Storage @create(model: "App\\Models\\Storage")
+    updateStorage(id: ID!, file_id: String, mime_type: String, class_type: String, class_id: String, file_name: String, order: String): Storage @update(model: "App\\Models\\Storage")
+    deleteStorage(id: ID!, file_id: String, mime_type: String, class_type: String, class_id: String, file_name: String, order: String): Storage @delete(model: "App\\Models\\Storage")
+
+    createClientSubscription(company_id: ID, service_id: ID, start_date: DateTime, end_date: DateTime, status: String, plan: String, data: String): ClientSubscription @create(model: "App\\Models\\ClientSubscription")
+    updateClientSubscription(id: ID!, company_id: ID, service_id: ID, start_date: DateTime, end_date: DateTime, status: String, plan: String, data: String): ClientSubscription @update(model: "App\\Models\\ClientSubscription")
+    deleteClientSubscription(id: ID!, company_id: ID, service_id: ID, start_date: DateTime, end_date: DateTime, status: String, plan: String, data: String): ClientSubscription @delete(model: "App\\Models\\ClientSubscription")
+
+    createTax(name: String, tax_rate: String, status: Boolean): Tax @create(model: "App\\Models\\Tax")
+    updateTax(id: ID!, name: String, tax_rate: String, status: Boolean): Tax @update(model: "App\\Models\\Tax")
+    deleteTax(id: ID!, name: String, tax_rate: String, status: Boolean): Tax @delete(model: "App\\Models\\Tax")
+
+    createTemplateEmail(slug: String, template_id: ID, name_unique: String, category: String): TemplateEmail @create(model: "App\\Models\\TemplateEmail")
+    updateTemplateEmail(id: ID!, slug: String, template_id: ID, name_unique: String, category: String): TemplateEmail @update(model: "App\\Models\\TemplateEmail")
+    deleteTemplateEmail(id: ID!, slug: String, template_id: ID, name_unique: String, category: String): TemplateEmail @delete(model: "App\\Models\\TemplateEmail")
+
+    createTemplateEmailAction(class_type: String, class_method: String, action_type: String, template_email_id: ID): TemplateEmailAction @create(model: "App\\Models\\TemplateEmailAction")
+    updateTemplateEmailAction(id: ID!, class_type: String, class_method: String, action_type: String, template_email_id: ID): TemplateEmailAction @update(model: "App\\Models\\TemplateEmailAction")
+    deleteTemplateEmailAction(id: ID!, class_type: String, class_method: String, action_type: String, template_email_id: ID): TemplateEmailAction @delete(model: "App\\Models\\TemplateEmailAction")
+
+    createTenant: Tenant @create(model: "App\\Models\\Tenant")
+    updateTenant(id: ID!): Tenant @update(model: "App\\Models\\Tenant")
+    deleteTenant(id: ID!): Tenant @delete(model: "App\\Models\\Tenant")
+
+    createTenantCompany(tenant_id: String, company_id: ID): TenantCompany @create(model: "App\\Models\\TenantCompany")
+    updateTenantCompany(id: ID!, tenant_id: String, company_id: ID): TenantCompany @update(model: "App\\Models\\TenantCompany")
+    deleteTenantCompany(id: ID!, tenant_id: String, company_id: ID): TenantCompany @delete(model: "App\\Models\\TenantCompany")
+
+    createTenantNotification(message: String, additional_data: String, sent_date: String, fiscalInfo: String): TenantNotification @create(model: "App\\Models\\TenantNotification")
+    updateTenantNotification(id: ID!, message: String, additional_data: String, sent_date: String, fiscalInfo: String): TenantNotification @update(model: "App\\Models\\TenantNotification")
+    deleteTenantNotification(id: ID!, message: String, additional_data: String, sent_date: String, fiscalInfo: String): TenantNotification @delete(model: "App\\Models\\TenantNotification")
+
+    createTenantUser(name: String, email: String, username: String, phone: String, country_code: String, status: String, nif: String, email_verified_at: DateTime): TenantUser @create(model: "App\\Models\\TenantUser")
+    updateTenantUser(id: ID!, name: String, email: String, username: String, phone: String, country_code: String, status: String, nif: String, email_verified_at: DateTime): TenantUser @update(model: "App\\Models\\TenantUser")
+    deleteTenantUser(id: ID!, name: String, email: String, username: String, phone: String, country_code: String, status: String, nif: String, email_verified_at: DateTime): TenantUser @delete(model: "App\\Models\\TenantUser")
+
+    createThemeSetting: ThemeSetting @create(model: "App\\Models\\ThemeSetting")
+    updateThemeSetting(id: ID!): ThemeSetting @update(model: "App\\Models\\ThemeSetting")
+    deleteThemeSetting(id: ID!): ThemeSetting @delete(model: "App\\Models\\ThemeSetting")
+
+    createTypeRestaurant(name: String, slug: String, description: String, status: Boolean): TypeRestaurant @create(model: "App\\Models\\TypeRestaurant")
+    updateTypeRestaurant(id: ID!, name: String, slug: String, description: String, status: Boolean): TypeRestaurant @update(model: "App\\Models\\TypeRestaurant")
+    deleteTypeRestaurant(id: ID!, name: String, slug: String, description: String, status: Boolean): TypeRestaurant @delete(model: "App\\Models\\TypeRestaurant")
+
+    createZone(name: String, slug: String, description: String, status: Int, branch_id: ID): Zone @create(model: "App\\Models\\Zone")
+    updateZone(id: ID!, name: String, slug: String, description: String, status: Int, branch_id: ID): Zone @update(model: "App\\Models\\Zone")
+    deleteZone(id: ID!, name: String, slug: String, description: String, status: Int, branch_id: ID): Zone @delete(model: "App\\Models\\Zone")
+}

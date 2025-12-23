@@ -1,0 +1,92 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bestmenu:latest
+    container_name: bestmenu
+    restart: unless-stopped
+    ports:
+      - "8001:80"   # HTTP
+      # - "8002:443" # HTTPS (si FrankenPHP gestiona SSL)
+      # - "443:443/udp" # UDP para HTTP/3 (Quic)
+    volumes:
+      - .:/app # Mapea tu código fuente (solo en desarrollo, ver nota abajo)
+      #- octane-logs:/app/storage/logs # Persistir los logs de Octane
+    environment:
+      # Configuración de Laravel
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-false} # Usa false en producción
+      APP_URL: ${APP_URL:-http://localhost:8081} # Cambia esto por tu dominio real
+      LOG_CHANNEL: stderr # Envía logs a stdout/stderr para Docker
+      #LOG_CHANNEL: daily  # Envía logs a un archivo diario en storage/logs
+      OCTANE_SERVER: frankenphp # Indica a Octane que use FrankenPHP
+      OCTANE_MEMORY_LIMIT: 2048 # Límite de memoria para cada worker (en MB)
+      OCTANE_WORKERS: auto # O un número específico, por ejemplo, 4
+      OCTANE_WATCH: "true"
+      OCTANE_MAX_REQUESTS: 500 # Reinicia workers cada X solicitudes para evitar fugas de memoria
+
+    depends_on:
+      - redis
+    networks:
+      - postgres_postgres.network
+
+  supervisor:
+    build:
+      context: .
+      dockerfile: supervisor.Dockerfile
+    image: supervisor:latest
+    container_name: supervisor
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - .docker/supervisor/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL}
+      #LOG_CHANNEL: stderr
+    depends_on:
+      - redis
+      - app
+    networks:
+      - backend
+      - postgres_postgres.network
+
+  websocket:
+    image: node:alpine
+    container_name: websocket
+    working_dir: /var/www/html
+    command: sh -c "cd websocket && npm install && node app.js"
+    restart: always
+    ports:
+      - 8080:8080
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - redis
+    networks:
+      - backend
+      - postgres_postgres.network
+
+  redis:
+    image: redis:alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --loglevel warning --requirepass '82IFF6kZONCJW09s7PNO'
+    volumes:
+      - .:/root/redis
+    networks:
+      - backend
+      - postgres_postgres.network
+
+networks:
+  backend:
+    driver: bridge
+  postgres_postgres.network:
+    external: true
+
+
+volumes:
+  octane-logs: # Volumen para persistir los logs de Octane/aplicación

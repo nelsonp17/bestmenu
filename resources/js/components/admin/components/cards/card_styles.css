@@ -1,0 +1,136 @@
+.border-request {
+    border-left: 3px solid #f04b4b;
+}
+
+.border-process {
+    border-left: 3px solid #f6a70c;
+}
+
+.border-ready {
+    border-left: 3px solid #2ac764;
+}
+.checked{
+    text-decoration: line-through;
+    color: #6e7191;
+}
+
+.amountBackground{
+    background-color: #e2edfc;
+}
+
+.time-min {
+    color: #1f1d39;
+    font-weight: 200;
+    background-color:white;
+    padding: 4px 12px;
+    border-radius: 7px;
+    margin-left: 5px;
+    --tw-shadow: 0 0 20px rgba(0, 0, 0, .1 );
+    --tw-shadow-colored: 0 0 20px var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
+}
+
+.urgent {
+    color: red;
+    font-weight: 200;
+    background-color:white;
+    padding: 4px 12px;
+    border: 1px solid red;
+    position: absolute;
+    right: 10px;
+    border-radius: 7px;
+    margin-left: 5px;
+    box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);
+}
+
+.time-hour {
+    color: white;
+    padding: 3px;
+    border-radius: 7px;
+    margin-left: 5px;
+}
+
+.slide-fade-enter-active {
+    transition: all 0.3s ease-out;
+}
+  
+.slide-fade-leave-active {
+    transition: all 0.3s ease-in;
+}
+  
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+    transform: translateY(-100px);
+    opacity: 0;
+}
+
+p {
+    font-weight: 300;
+    font-size: 80%;
+    padding: 0;
+    margin: 0;
+}
+
+main {
+    padding: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 10px;
+    margin-top: 10px;
+    background-color: white;
+}
+
+label {
+    color: #1f1f39;
+    font-size: 80%;
+    font-weight: bold;
+    padding-left: 5px;
+}
+
+label small {
+    color: #6e7191;
+}
+label strong {
+ 
+    font-size: 80%;
+}
+.fatPadding {
+    padding: 5px 8px;
+}
+small {
+    font-size: 80%;
+}
+
+p small {
+    font-size: 90%;
+}
+
+span{        
+    right: 0;
+    text-align: right;
+}
+
+input {
+    margin-left: 14px;
+    margin-top: 2%;
+    cursor: pointer;
+}
+
+h4 {
+    color: #475569;
+    
+    font-weight: 400;
+    font-size: 22px;
+}
+
+hr {
+    border: 1px solid;
+    border-top: 0px;
+    margin-bottom: 0px;
+    opacity: 1;
+}
+
+.bi{
+    font-size: 1.2rem;
+    margin-top: 5px;
+    cursor: pointer;
+}

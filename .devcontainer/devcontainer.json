@@ -1,0 +1,22 @@
+{
+	"name": "LEMPDock",
+	"dockerComposeFile": "../docker-compose.yml",
+	"service": "php-fpm",
+	"workspaceFolder": "/var/www/html",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"php.validate.executablePath": "/usr/local/bin/php"
+			},
+			"extensions": [
+				"bmewburn.vscode-intelephense-client",
+				"felixfbecker.php-intellisense"
+			]
+		}
+	},
+	"portsAttributes": {
+		"9001": {
+			"label": "9001"
+		}
+	}
+}

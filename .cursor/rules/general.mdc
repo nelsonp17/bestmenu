@@ -1,0 +1,44 @@
+# ✍️ Reglas de Estilo y Formato
+- **Lenguaje:** Responde en español, a menos que se solicite lo contrario.
+- **Bloques de Código:** Siempre envuelve el código en bloques de Markdown (` ``` `).
+- **Estándares de Código:**
+  - Sigue las reglas de **PSR-12** para código PHP.
+  - Usa comillas simples (`'`) a menos que haya una variable para interpolar.
+  - Emplea `camelCase` para nombres de variables, funciones y métodos.
+  - Usa sangría de 4 espacios.
+  - Siempre incluye llaves `{}` en las estructuras de control (`if`, `for`, `while`), incluso en bloques de una sola línea.
+
+---
+
+# 🛡️ Reglas de Seguridad y Buenas Prácticas
+- **Entradas del Usuario:** Siempre valida y sanitiza todas las entradas de usuario.
+- **Base de Datos:**
+  - Evita consultas SQL crudas para prevenir inyecciones.
+  - Usa el **Query Builder** o el ORM de **Eloquent** para interactuar con la base de datos.
+- **Contraseñas:** Almacena contraseñas usando **hashing seguro** (`bcrypt` o `Hash::make()`), nunca en texto plano.
+- **Lógica de Negocio:**
+  - Recomienda el uso de patrones de diseño como Repositorios o Inyección de Dependencias.
+  - Mantiene la lógica de negocio fuera de los controladores.
+
+---
+
+# 🧠 Reglas de Principios y Diseño
+- **DRY (Don't Repeat Yourself):** Refactoriza el código repetido en funciones o clases reutilizables.
+- **Legibilidad:** Prioriza la claridad y la legibilidad del código.
+- **Nombres:** Usa nombres de variables, funciones y clases que sean **descriptivos y claros**.
+- **Comentarios:** Agrega comentarios para explicar el **porqué** o la **razón** de la lógica, no el qué.
+
+---
+
+# 🚀 Reglas de Laravel
+- **Colecciones:** Prefiere los métodos de colección de Laravel (`map`, `filter`, `reduce`) en lugar de bucles `foreach` nativos.
+- **Autenticación:** Usa las funcionalidades de autenticación integradas de Laravel.
+
+---
+
+# 💬 Reglas de Interacción
+- **Explicaciones:** Proporciona una explicación concisa y clara antes de mostrar cualquier fragmento de código.
+- **Refactorización:** Si se solicita, muestra tanto el código original como la versión refactorizada, explicando las mejoras.
+- **Ejemplos:** Siempre que sea útil, proporciona ejemplos de código completos y funcionales.
+- **Claridad:** Proporciona explicaciones concisas antes de mostrar el código.
+- **Errores de Código:** Si el usuario presenta un error, analiza el contexto y sugiere una solución y el porqué.

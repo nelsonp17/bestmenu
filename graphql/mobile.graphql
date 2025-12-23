@@ -1,0 +1,870 @@
+# ---------------------------------
+# Tipos de la Base de Datos Móvil
+# ---------------------------------
+
+"Representa un Restaurante en la base de datos móvil."
+type MobileRestaurant {
+    id: ID!
+    tenant_id: String!
+    name: String
+    email: String
+    nif: String
+    website: String
+    phone: String
+    zip_code: String
+    address: String
+    cod_state: Int
+    cod_country: Int
+    city_id: Int
+    is_active: Boolean
+    logo: String
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    type_restaurant_names: [String!]!
+    "Relaciones del Restaurante Móvil"
+    branches: [MobileBranch!]! @hasMany
+    zones: [MobileZone!]! @hasMany
+    items: [MobileItem!]! @hasMany
+    menus: [MobileMenu!]! @hasMany
+    zoneStools: [MobileZoneStool!]! @hasMany
+    offers: [MobileOffer!]! @hasMany
+    configs: [MobileConfig!]! @hasMany
+    typeRestaurants: [MobileTypeRestaurant!]! @hasMany
+
+    city: City! @belongsTo
+    state: State! @belongsTo
+    country: Country! @belongsTo
+}
+
+"Representa una Sucursal (Branch) en la base de datos móvil."
+type MobileBranch {
+    id: ID!
+    restaurant_id: ID!
+    name: String
+    email: String
+    phone: String
+    address: String
+    description: String
+    cod_state: Int
+    cod_country: Int
+    city_id: Int
+    zip_code: String
+    status: Int
+    latitude: Float
+    longitude: Float
+    option: Int
+    is_main: Boolean
+
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    is_products: Boolean
+
+    "Relaciones de la Sucursal Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    zones: [MobileZone!]! @hasMany
+    diningTables: [MobileDiningTable!]! @hasMany
+    zoneStools: [MobileZoneStool!]! @hasMany
+    stools: [MobileStool!]! @hasMany
+    config: MobileConfig @hasOne
+    productBranches: [MobileProductBranch!]! @hasMany
+    "Obtiene solo las relaciones producto-sucursal que tienen un menú asociado."
+    menuProductBranches: [MobileProductBranch!]! @hasMany(relation: "menuProductBranches")
+    itemProductBranches: [MobileProductBranch!]! @hasMany(relation: "itemProductBranches")
+
+    city: City! @belongsTo
+    state: State! @belongsTo
+    country: Country! @belongsTo
+}
+
+"Representa una Zona en la base de datos móvil."
+type MobileZone {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    name: String
+    description: String
+    status: Int
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Zona Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    diningTables: [MobileDiningTable!]! @hasMany
+    combinations: [MobileTableCombination] @hasMany
+    reserve: MobileReserve @hasOne
+    statuses: MobileTableStatus @hasOne
+    waiter: MobileWaiter @hasOne
+    order: MobileOrder @hasOne
+}
+
+"Representa una Mesa (Dining Table) en la base de datos móvil."
+type MobileDiningTable {
+    id: ID!
+    restaurant_id: ID!
+    zone_id: ID
+    table_number: Int
+    status: Int
+    description: String
+    maximum_capacity: Int
+    minimum_capacity: Int
+    join: Int
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Mesa Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    zone: MobileZone @belongsTo
+    combinations: [MobileTableCombination] @hasMany
+    reserve: MobileReserve @hasOne
+    statuses: MobileTableStatus @hasOne
+    waiter: MobileWaiter @hasOne
+    order: MobileOrder @hasOne
+}
+
+"Representa un Ítem/Producto en la base de datos móvil."
+type MobileItem {
+    id: ID!
+    restaurant_id: ID!
+    tax_id: ID
+    name: String
+    slug: String
+    caution: String
+    description: String
+    price: Float
+    status: Int
+    order: Int
+    is_featured: Boolean
+    food_prep: Int
+    prepared_by: Int
+    is_main_image: Boolean
+    deleted_at: DateTime
+    # tax: JSON
+    image: String
+    item: JSON
+    offer: JSON
+    addons: JSON
+    extras: JSON
+    variations: JSON
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Ítem Móvil"
+    tax: Tax @hasMany
+    restaurant: MobileRestaurant! @belongsTo
+    productBranches: [MobileProductBranch!]! @hasMany
+    offers: [MobileOffer!]! @hasMany
+    letterSectionItems: [MobileLetterSectionItem!]! @hasMany
+}
+
+"Representa un Menú en la base de datos móvil."
+type MobileMenu {
+    id: ID!
+    restaurant_id: ID!
+    tax_id: ID
+    name: String
+    slug: String
+    caution: String
+    description: String
+    price: Float
+    status: Int
+    order: Int
+    food_prep: Int
+    prepared_by: Int
+    is_main_image: Boolean
+    is_featured: Boolean
+    deleted_at: DateTime
+    is_full: Boolean
+    image: String
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Menú Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    productBranches: [MobileProductBranch!]! @hasMany
+    offer: MobileOffer @hasOne
+    desserts: [MobileMenuFoodDessert!]! @hasMany
+    drinks: [MobileMenuFoodDrink!]! @hasMany
+    mains: [MobileMenuFoodMain!]! @hasMany
+    starters: [MobileMenuFoodStarter!]! @hasMany
+    salads: [MobileMenuFoodSalad!]! @hasMany
+    tax: Tax @belongsTo
+
+    menuFoodDrinkInclude: MobileMenuFoodDrinkInclude @hasOne
+    menuFoodStarterInclude: MobileMenuFoodStarterInclude @hasOne
+}
+
+type MobileMenuFoodDrinkInclude {
+    id: ID!
+    include: Int!
+    menu_id: ID!
+}
+type MobileMenuFoodStarterInclude {
+    id: ID!
+    include: Int!
+    menu_id: ID!
+}
+
+"Representa un postre de menú en la base de datos móvil."
+type MobileMenuFoodDessert {
+    id: ID!
+    menu_id: ID!
+    restaurant_id: ID!
+    name: String
+    price: Float
+    status: Int
+    food_prep: Int
+    prepared_by: Int
+}
+
+"Representa una bebida de menú en la base de datos móvil."
+type MobileMenuFoodDrink {
+    id: ID!
+    menu_id: ID!
+    restaurant_id: ID!
+    name: String
+    price: Float
+    status: Int
+    food_prep: Int
+    prepared_by: Int
+}
+
+"Representa un plato principal de menú en la base de datos móvil."
+type MobileMenuFoodMain {
+    id: ID!
+    menu_id: ID!
+    restaurant_id: ID!
+    name: String
+    price: Float
+    status: Int
+    food_prep: Int
+    prepared_by: Int
+}
+
+"Representa un entrante de menú en la base de datos móvil."
+type MobileMenuFoodStarter {
+    id: ID!
+    menu_id: ID!
+    restaurant_id: ID!
+    name: String
+    price: Float
+    status: Int
+    food_prep: Int
+    prepared_by: Int
+}
+
+"Representa una ensalada de menú en la base de datos móvil."
+type MobileMenuFoodSalad {
+    id: ID!
+    menu_id: ID!
+    restaurant_id: ID!
+    name: String
+    price: Float
+    status: Int
+    food_prep: Int
+    prepared_by: Int
+}
+
+"Representa una Zona de Taburetes (Stools) en la base de datos móvil."
+type MobileZoneStool {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    name: String
+    description: String
+    status: Int
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Zona de Taburetes Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    stools: [MobileStool!]! @hasMany
+}
+
+"Representa un Taburete (Stool) en la base de datos móvil."
+type MobileStool {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    zone_stool_id: ID
+    table_number: Int
+    status: Int
+    description: String
+    maximum_capacity: Int
+    minimum_capacity: Int
+    join: Int
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Taburete Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    zone: MobileZoneStool @belongsTo
+}
+
+"Representa una Sección de Carta en la base de datos móvil."
+type MobileLetterSection {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    name: String
+    description: String
+    status: String
+    order: Int
+    deleted_at: DateTime
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Sección de Carta Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    items: [MobileLetterSectionItem!]! @hasMany
+}
+
+"Representa un ítem dentro de una sección de la carta en la base de datos móvil."
+type MobileLetterSectionItem {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    item_id: ID!
+    letter_section_id: ID!
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Ítem de Sección de Carta Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+    item: MobileItem! @belongsTo
+    letterSection: MobileLetterSection! @belongsTo
+}
+
+
+
+"Representa la relación de un Tipo de Restaurante en la base de datos móvil."
+type MobileTypeRestaurant {
+    id: ID!
+    restaurant_id: ID!
+    type_restaurant_id: ID!
+    "El nombre del tipo de restaurante, obtenido a través de la relación."
+    name: String
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Tipo de Restaurante Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+}
+
+"Representa una Oferta en la base de datos móvil."
+type MobileOffer {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    offer: JSON
+    item_id: ID
+    menu_id: ID
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Oferta Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    item: MobileItem @belongsTo
+    menu: MobileMenu @belongsTo
+}
+
+"Representa la relación Producto-Sucursal en la base de datos móvil."
+type MobileProductBranch {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    item_id: ID
+    menu_id: ID
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones del Producto-Sucursal Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch @belongsTo
+    item: MobileItem @belongsTo
+    menu: MobileMenu @belongsTo
+}
+
+"Representa la Configuración de un Sitio/Sucursal en la base de datos móvil."
+type MobileConfig {
+    id: ID!
+    restaurant_id: ID!
+    branch_id: ID!
+    config: JSON
+    created_at: DateTime!
+    updated_at: DateTime!
+
+    "Relaciones de la Configuración Móvil"
+    restaurant: MobileRestaurant! @belongsTo
+    branch: MobileBranch! @belongsTo
+}
+
+"Representa un Método de Pago en la base de datos móvil."
+type MobileMethodPayment {
+    id: ID!
+    name: String
+    status: Boolean
+    restaurant_id: ID!
+    created_at: DateTime!
+    updated_at: DateTime!
+    restaurant: MobileRestaurant! @belongsTo
+}
+
+"Representa un favorito de un cliente."
+type MobileFavorite {
+    id: ID!
+    customer_id: ID!
+    data: JSON
+    restaurants: JSON
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+"Representa el carrito del cliente"
+type MobileShoppingCart {
+    id: ID!
+    customer_id: ID!
+    data: JSON
+    restaurant_id: ID!
+    branch_id: ID!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type MobileOrder{
+  id: ID!
+  restaurant_id: ID
+  branch_id: ID
+  customer_id: ID
+  serial: String
+  waiter_id: ID
+  assigned_group_uuid: ID
+  reserve_id: ID
+  order_datetime: DateTime
+  status: String
+  type_order: String
+  subtotal: Float
+  tax_amount: Float
+  total: Float
+  customer_notes: String
+  products: String
+  requests: String
+  data: String
+  restaurant: MobileRestaurant! @belongsTo
+  branch: MobileBranch @belongsTo
+  customer: UserCustomer @belongsTo
+  reserve: MobileReserve @belongsTo
+  waiter: MobileWaiter @belongsTo
+
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type MobileWaiter{
+  id: ID!
+  restaurant_id: ID
+  branch_id: ID
+  dining_table_id: ID
+  stool_id: ID
+  restaurant: MobileRestaurant! @belongsTo
+  branch: MobileBranch! @belongsTo
+  diningTable: MobileDiningTable @belongsTo
+  stool: MobileStool @belongsTo
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type MobileTableStatus{
+  id: ID!
+  dining_table_id: ID
+  stool_id: ID
+  status: String
+  is_reserved: Boolean
+  is_reserve_cancelled: Boolean
+  is_combined: Boolean
+  last_order: MobileOrder @belongsTo(relation: "lastOrder")
+  last_status_change: DateTime
+
+  diningTable: MobileDiningTable @belongsTo
+  stool: MobileStool @belongsTo
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type MobileTableCombination{
+  id: ID!
+  group_uuid: ID
+  dining_table_id: ID
+  stool_id: ID
+  is_main_table: Boolean
+
+  diningTable: MobileDiningTable @belongsTo
+  stool: MobileStool @belongsTo
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type MobileReserveGroup{
+  id: ID!
+  group_uuid: ID
+  dining_table_id: ID
+  stool_id: ID
+  is_main_table: Boolean
+  diningTable: MobileDiningTable @belongsTo
+  stool: MobileStool @belongsTo
+}
+
+type MobileReserve{
+  id: ID!
+  customer_id: ID
+  customer_name: String
+  customer_phone: String
+  customer_country_code: String
+  reservation_datetime: DateTime
+  duration_minutes: Int
+  number_of_guests: Int
+  status: String
+  assigned_table_id: ID
+  assigned_stool_id: ID
+  staff_notes: String
+  zone_notes: String
+  branch_id: ID
+
+  branch: MobileBranch @belongsTo
+
+  group: [MobileReserveGroup!] @hasMany
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+"Cláusula para ordenar los resultados de una consulta."
+input OrderByClause {
+    "La columna por la que se ordenará."
+    column: String!
+    "La dirección de la ordenación (ASC o DESC)."
+    order: SortOrder!
+}
+
+"Direcciones de ordenación disponibles."
+enum SortOrder {
+    "Orden ascendente."
+    ASC
+    "Orden descendente."
+    DESC
+}
+
+"Estructura de paginación para MobileBranch."
+type MobileBranchByIdPaginator {
+   "La lista de sucursales para la página actual."
+   data: [MobileBranch!]!
+   "Información sobre la paginación."
+   paginatorInfo: PaginatorInfo!
+}
+
+"Estructura de paginación para MobileBranch."
+type MobileOpeningHoursPaginator {
+   "La lista de sucursales para la página actual."
+   data: [OpeningHour!]!
+   "Información sobre la paginación."
+   paginatorInfo: PaginatorInfo!
+}
+"Estructura de paginación para MobileBranch."
+type MobileReservePaginator {
+   "La lista de sucursales para la página actual."
+   data: [MobileReserve!]!
+   "Información sobre la paginación."
+   paginatorInfo: PaginatorInfo!
+}
+
+"Contiene las listas de reservaciones no paginadas."
+type MobileReserveLists {
+    to_assign: [MobileReserve!]!
+    pending: [MobileReserve!]!
+    history: [MobileReserve!]!
+}
+
+"Estructura de paginación para MobileBranch."
+type MobileOrdersPaginator {
+   "La lista de sucursales para la página actual."
+   data: [MobileOrder!]!
+   "Información sobre la paginación."
+   paginatorInfo: PaginatorInfo!
+}
+
+"Argumentos para crear una orden móvil."
+input CreateMobileOrderInput {
+    restaurant_id: ID! @rules(apply: ["required", "exists:pgsql.app.restaurants,id"])
+    branch_id: ID! @rules(apply: ["required", "exists:pgsql.app.branches,id"])
+    customer_id: ID! @rules(apply: ["required", "exists:pgsql.public.user_customers,id"])
+    waiter_id: ID @rules(apply: ["nullable", "exists:pgsql.app.waiters,id"])
+    assigned_group_uuid: ID @rules(apply: ["nullable"])
+    reserve_id: ID @rules(apply: ["nullable", "exists:pgsql.app.reserves,id"])
+
+    type_order: String! @rules(apply: ["required"])
+    "Productos de la orden en formato JSON."
+    products: String! @rules(apply: ["required", "json"])
+    customer_notes: String @rules(apply: ["nullable", "string"])
+    subtotal: Float!
+    tax_amount: Float!
+    total: Float!
+    requests: String @rules(apply: ["nullable", "string"])
+    data: String @rules(apply: ["nullable", "string"])
+}
+
+
+# ---------------------------------
+# Queries de la Base de Datos Móvil
+# ---------------------------------
+
+extend type Query {
+    openingHoursMobile(
+        branch_id: ID @eq
+    ): MobileOpeningHoursPaginator! @field(resolver: "App\\GraphQL\\Resolvers\\OpeningHoursResolver@paginatedWithStats")
+
+    mobileRestaurants(
+        tenant_id: String @eq
+        name: String @where(operator: "ilike", key: "name")
+        id: ID @eq
+        is_active: Boolean @eq
+    ): [MobileRestaurant!]! @paginate(model: "App\\Models\\Mobile\\Restaurant")
+    mobileRestaurant(id: ID @eq, tenant_id: String @eq): MobileRestaurant @find(model: "App\\Models\\Mobile\\Restaurant")
+
+    mobileBranches(
+        id: ID @eq
+        restaurant_id: ID @eq
+        city_id: Int @eq
+        cod_country: Int @eq
+        cod_state: Int @eq
+        name: String @where(operator: "ilike", key: "name")
+        status: Int @eq
+        restaurant_name: String @scope(name: "restaurantName")
+        "Filtra las sucursales por uno o más IDs de tipo de restaurante."
+        type_restaurant_ids: [ID] @scope(name: "byTypeRestaurantIds")
+        "Filtra las sucursales por el nombre de uno de sus menús."
+        menu_name: String @scope(name: "byMenuName")
+        "Filtra las sucursales por el nombre de uno de sus platos principales."
+        is_products: Boolean @scope(name: "isProducts")
+        main_dish_name: String @scope(name: "byMainDishName")
+        dessert_name: String @scope(name: "byDessertName")
+        starter_name: String @scope(name: "byStarterName")
+        salad_name: String @scope(name: "bySaladName")
+        drink_name: String @scope(name: "byDrinkName")
+    ): [MobileBranch!]! @paginate(model: "App\\Models\\Mobile\\Branch")
+
+    mobileBranchesByIds(
+        ids: [ID!]!
+        "Número de items por página."
+        first: Int = 10
+        "El número de página a solicitar."
+        page: Int = 1
+    ): MobileBranchByIdPaginator! @field(resolver: "App\\GraphQL\\Resolvers\\MobileBranchesByIds@resolve")
+
+    mobileBranch(id: ID @eq): MobileBranch @find(model: "App\\Models\\Mobile\\Branch")
+
+    mobileZones(branch_id: ID @eq, status: Int @eq): [MobileZone!]! @paginate(model: "App\\Models\\Mobile\\Zone")
+    mobileZone(id: ID @eq): MobileZone @find(model: "App\\Models\\Mobile\\Zone")
+
+    mobileDiningTables(branch_id: ID @scope(name: "byBranchId"), status: Int @eq): [MobileDiningTable!]! @paginate(model: "App\\Models\\Mobile\\DiningTable")
+    mobileDiningTable(id: ID @eq): MobileDiningTable @find(model: "App\\Models\\Mobile\\DiningTable")
+
+    mobileItems: [MobileItem!]! @paginate(model: "App\\Models\\Mobile\\Item")
+    mobileItem(id: ID @eq): MobileItem @find(model: "App\\Models\\Mobile\\Item")
+
+    "Busca y pagina los menús con opciones de filtrado."
+    mobileMenus(
+        id: ID @eq
+        restaurant_id: ID @eq
+        name: String @where(operator: "ilike", key: "name")
+        status: Int @eq
+        is_featured: Boolean @eq
+        "Filtra los menús para devolver solo aquellos que tienen una oferta activa."
+        is_menu_offer: Boolean @scope(name: "hasOffer")
+        is_full: Boolean @eq
+        min_price: Float @where(operator: ">=", key: "price")
+        max_price: Float @where(operator: "<=", key: "price")
+        restaurant_name: String @scope(name: "restaurantName")
+        "Filtra los menús de restaurantes que tienen una sucursal en la ciudad especificada (city_id)."
+        branch_city_id: ID @scope(name: "branchCityId")
+        "Ordena los resultados por una o más columnas. Ejemplo: [{ column: \"created_at\", order: DESC }]"
+        orderBy: [OrderByClause!] @orderBy
+
+        "Filtra las sucursales por el nombre de uno de sus platos principales."
+        main_dish_name: String @scope(name: "byMainDishName")
+        dessert_name: String @scope(name: "byDessertName")
+        starter_name: String @scope(name: "byStarterName")
+        salad_name: String @scope(name: "bySaladName")
+        drink_name: String @scope(name: "byDrinkName")
+    ): [MobileMenu!]! @paginate(model: "App\\Models\\Mobile\\Menu")
+    mobileMenu(id: ID @eq): MobileMenu @find(model: "App\\Models\\Mobile\\Menu")
+
+    mobileZoneStools(
+        branch_id: ID @eq,
+        status: Int @eq
+    ): [MobileZoneStool!]! @paginate(model: "App\\Models\\Mobile\\ZoneStool")
+    mobileZoneStool(id: ID @eq): MobileZoneStool @find(model: "App\\Models\\Mobile\\ZoneStool")
+
+    mobileStools(branch_id: ID @scope(name: "byBranchId"), status: Int @eq): [MobileStool!]! @paginate(model: "App\\Models\\Mobile\\Stool")
+    mobileStool(id: ID @eq): MobileStool @find(model: "App\\Models\\Mobile\\Stool")
+
+    mobileMethodPayments(
+        restaurant_id: ID @eq
+        status: Boolean @eq
+    ): [MobileMethodPayment!]! @paginate(model: "App\\Models\\Mobile\\MethodPayment")
+
+    mobileLetterSections: [MobileLetterSection!]! @paginate(model: "App\\Models\\Mobile\\LetterSection")
+    mobileLetterSection(id: ID @eq): MobileLetterSection @find(model: "App\\Models\\Mobile\\LetterSection")
+
+    mobileLetterSectionItems: [MobileLetterSectionItem!]! @paginate(model: "App\\Models\\Mobile\\LetterSectionItem")
+    mobileLetterSectionItem(id: ID @eq): MobileLetterSectionItem @find(model: "App\\Models\\Mobile\\LetterSectionItem")
+
+    mobileTypeRestaurants: [MobileTypeRestaurant!]! @paginate(model: "App\\Models\\Mobile\\TypeRestaurant")
+    mobileTypeRestaurant(id: ID @eq): MobileTypeRestaurant @find(model: "App\\Models\\Mobile\\TypeRestaurant")
+
+    mobileOffers: [MobileOffer!]! @paginate(model: "App\\Models\\Mobile\\Offer")
+    mobileOffer(id: ID @eq): MobileOffer @find(model: "App\\Models\\Mobile\\Offer")
+
+    mobileProductBranches: [MobileProductBranch!]! @paginate(model: "App\\Models\\Mobile\\ProductBranch")
+    mobileProductBranch(id: ID @eq): MobileProductBranch @find(model: "App\\Models\\Mobile\\ProductBranch")
+
+    mobileConfigs: [MobileConfig!]! @paginate(model: "App\\Models\\Mobile\\Config")
+    mobileConfig(id: ID @eq): MobileConfig @find(model: "App\\Models\\Mobile\\Config")
+
+    # mobileFavorites(
+    #     id: ID @eq
+    #     customer_id: ID @eq
+    # ): [MobileFavorite!]! @paginate(model: "App\\Models\\Mobile\\Favorite")
+    mobileFavorite(id: ID @eq, customer_id: ID @eq): MobileFavorite @find(model: "App\\Models\\Mobile\\Favorite")
+
+    # mobileShoppingCarts(
+    #     id: ID @eq
+    #     customer_id: ID @eq
+    # ): [MobileFavorite!]! @paginate(model: "App\\Models\\Mobile\\ShoppingCart")
+    mobileShoppingCart(id: ID @eq, customer_id: ID @eq): MobileShoppingCart @find(model: "App\\Models\\Mobile\\ShoppingCart")
+
+    mobileReserves(
+      first: Int
+      page: Int
+      id: ID @eq
+      customer_id: ID @eq
+      status: String
+      status_in: [String]
+      branch_id: ID
+      name: String
+      phone: String
+      orderBy: OrderByClause
+    ): MobileReservePaginator! @field(resolver: "App\\GraphQL\\Resolvers\\ReserveResolver@reserves")
+
+    "Obtiene las listas de reservaciones no paginadas para la vista principal."
+    mobileListNonPaginatedReserves(
+        branch_id: ID!
+    ): MobileReserveLists @field(resolver: "App\\GraphQL\\Resolvers\\ReserveResolver@listNonPaginated")
+
+
+
+    mobileTableCombination(
+      id: ID @eq
+      group_uuid: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): MobileTableCombination @find(model: "App\\Models\\Mobile\\TableCombination")
+    mobileTableCombinations(
+      id: ID @eq
+      group_uuid: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): [MobileTableCombination!]! @paginate(model: "App\\Models\\Mobile\\TableCombination")
+
+    mobileTableStatus(
+      id: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): MobileTableStatus @find(model: "App\\Models\\Mobile\\TableStatuses")
+    mobileTableStatuses(
+      id: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): [MobileTableStatus!]! @paginate(model: "App\\Models\\Mobile\\TableStatuses")
+
+    mobileOrder(
+      id: ID
+      restaurant_id: ID
+      branch_id: ID
+      customer_id: ID
+      serial: ID
+      waiter_id: ID
+      status: String
+      type_order: String
+      status_in: [String]
+      type_order_in: [String]
+      status: String
+      type_order: String
+    ): MobileOrder @field(resolver: "App\\GraphQL\\Resolvers\\MobileOrderResolver@find")
+    mobileOrders(
+      first: Int
+      page: Int
+      id: ID
+      restaurant_id: ID
+      branch_id: ID
+      customer_id: ID
+      serial: ID
+      waiter_id: ID
+      status_in: [String]
+      type_order_in: [String]
+      status: String
+      type_order: String
+    ): MobileOrdersPaginator! @field(resolver: "App\\GraphQL\\Resolvers\\MobileOrderResolver@paginate")
+
+    mobileWaiter(
+      id: ID @eq
+      restaurant_id: ID @eq
+      branch_id: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): MobileWaiter @find(model: "App\\Models\\Mobile\\Waiter")
+    mobileWaiters(
+      id: ID @eq
+      restaurant_id: ID @eq
+      branch_id: ID @eq
+      dining_table_id: ID @eq
+      stool_id: ID @eq
+    ): [MobileWaiter!]! @paginate(model: "App\\Models\\Mobile\\Waiter")
+}
+
+extend type Mutation {
+    "Crea o actualiza un favorito. Si se provee un ID, actualiza; si no, crea uno nuevo."
+    upsertMobileFavorite(
+        "El ID del cliente. Se usará para buscar un registro existente y actualizarlo, o para crear uno nuevo si no existe."
+        customer_id: ID! @rules(apply: ["required", "exists:pgsql.user_customers,id"])
+        data: String
+        restaurants: String
+    ): MobileFavorite @field(resolver: "App\\GraphQL\\Mutations\\UpsertMobileFavorite@resolve")
+
+    upsertMobileShoppingCart(
+        "El ID del cliente. Se usará para buscar su carrito y actualizarlo, o para crear uno nuevo si no existe."
+        customer_id: ID! @rules(apply: ["required", "exists:pgsql.user_customers,id"])
+        "El ID del restaurante asociado al carrito."
+        restaurant_id: ID! @rules(apply: ["required"])
+        "El ID de la sucursal asociada al carrito."
+        branch_id: ID! @rules(apply: ["required"])
+        "Los datos del carrito en formato JSON."
+        data: String
+    ): MobileShoppingCart @field(resolver: "App\\GraphQL\\Mutations\\UpsertMobileShoppingCart@resolve")
+
+    "Crea una nueva orden móvil."
+    createMobileOrder(
+        input: CreateMobileOrderInput! @spread
+    ): MobileOrder @field(resolver: "App\\GraphQL\\Mutations\\CreateMobileOrder@resolve")
+}

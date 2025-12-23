@@ -1,0 +1,72 @@
+.p-select,
+.p-inputtext,
+.p-multiselect {
+    @apply border border-[#e5e7eb] text-[#6E7191] !important;
+}
+
+.p-disabled {
+    @apply border-transparent bg-[#F7F7FC] !important;
+}
+
+.p-select-dropdown,
+.p-multiselect-dropdown {
+    @apply w-auto !important;
+}
+
+.p-select-dropdown-icon,
+.p-multiselect-dropdown-icon {
+    @apply text-[8px] text-[#6E7191] !important;
+}
+
+.p-select-open,
+.p-inputtext:enabled:focus,
+.p-multiselect-open {
+    @apply border-primary/20 !important;
+}
+
+.p-select-overlay,
+.p-multiselect-overlay {
+    @apply text-[#6E7191] !important;
+}
+
+.p-select-list-container,
+.p-multiselect-list-container {
+    @apply border border-primary/20 !important;
+}
+
+.p-select-label,
+.p-select-option,
+.p-multiselect-label,
+.p-multiselect-option {
+    @apply text-[#6E7191] !important;
+}
+
+.p-select-option.p-select-option-selected,
+.p-multiselect-item.p-multiselect-item-selected {
+    @apply bg-primary-light text-primary !important;
+}
+
+.p-multiselect-chip {
+    @apply bg-primary-light text-primary !important;
+}
+
+.p-chip-remove-icon {
+    @apply text-primary outline-none !important;
+}
+
+.p-checkbox-input:checked+.p-checkbox-box {
+    @apply bg-primary border-primary !important;
+}
+
+/* Paginator */
+/* .p-dropdown, .p-select {
+    @apply px-2;
+} */
+
+.p-select-dropdown {
+    @apply px-3;
+}
+
+.p-multiselect {
+    @apply pr-3;
+}

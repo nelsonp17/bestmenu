@@ -1,0 +1,14 @@
+---
+description:
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Basic Principles
+
+- Use English for code (variable names, function names, classes) but Spanish for all comments and documentation.
+- Always declare the type of each variable and function (parameters and return value).
+  - Avoid using any.
+  - Create necessary types.
+- Don't leave blank lines within a function.
+- One export per file.

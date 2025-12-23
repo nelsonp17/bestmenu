@@ -1,0 +1,16 @@
+/* Carga de fuentes vía CDN */
+
+/* Rubik - Carga desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Public Sans - Carga desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* FontAwesome - Carga desde CDN oficial */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+/* Lab Icons - Si existe una versión CDN, de lo contrario se seguirá usando la local */
+
+/* @import url('https://cdn.jsdelivr.net/npm/material-icons@1.13.14/iconfont/material-icons.min.css'); */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css');
